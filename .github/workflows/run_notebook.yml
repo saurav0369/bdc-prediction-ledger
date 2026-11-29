@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install packages
-        run: pip install numpy pandas scipy scikit-learn pyarrow
+        run: pip install numpy pandas scipy scikit-learn pyarrow requests
       - name: Run
         run: python tools/run_notebook.py "${{ inputs.notebook }}" out
       - name: Save outputs
