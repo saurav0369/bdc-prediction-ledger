@@ -1,0 +1,61 @@
+borrower_key,quarter,y,single,committee,r1_sponsor_advocate,r2_sponsor_advocate,r1_credit_skeptic,r2_credit_skeptic,r1_workout_specialist,r2_workout_specialist,committee_reason
+tjc spartech,2024Q4,1.0,0.05,0.1,0.05,0.15,0.15,0.1,0.3,0.05,Weighted average of committee members' probabilities considering their expertise.
+securus technologies,2025Q1,1.0,0.05,0.15,0.05,0.15,0.25,0.15,0.25,0.15,"Balanced view considering resilience, sector headwinds, and mark volatility"
+debt investments software and annex cloud,2024Q4,1.0,0.15,0.35,0.15,0.15,0.35,0.6,0.6,0.35,Balanced view considering sector risks and near-term maturity pressures.
+debt investments paper and forest products alpine ii,2025Q1,1.0,0.15,0.3,0.15,0.2,0.35,0.6,0.6,0.25,"Balanced view considering sponsor advocate, credit skeptic, and workout specialist's inputs."
+prototek,2024Q3,1.0,0.15,0.5,0.25,0.3,0.6,0.7,0.7,0.4,Averaged probabilities from committee members considering their respective outlooks.
+communications equipment mitel networks mln us investment type second lien secured debt,2024Q4,1.0,0.05,0.2,0.05,0.15,0.15,0.25,0.25,0.25,Balanced view considering moderate risk factors from all perspectives
+wholesale abracon,2024Q4,1.0,0.05,0.2,0.05,0.15,0.25,0.25,0.3,0.15,"Balanced view considering sponsor support, recent markdowns, and potential sector issues."
+sdc us smilepay spv,2025Q2,1.0,0.15,0.5,0.15,0.15,0.8,0.8,0.8,0.65,Averaged probabilities from committee members considering the significant fair value decline.
+non controlled non affiliate investments wholesale abracon,2024Q4,1.0,0.05,0.2,0.05,0.15,0.25,0.25,0.3,0.15,Weighted average of committee members' probabilities considering their expertise and provided marks.
+nbg home,2024Q3,1.0,0.05,0.15,0.05,0.15,0.15,0.15,0.15,0.15,Balanced view considering moderate improvement and ongoing risks.
+integrated efficiency solutions,2024Q4,1.0,0.15,0.35,0.15,0.2,0.35,0.6,0.6,0.25,"Balanced view considering resilience, mark deterioration, and industry uncertainty"
+debt investments software and khoros,2024Q3,1.0,0.2,0.5,0.25,0.2,0.7,0.6,0.7,0.6,Averaged probabilities from committee members with consideration of significant decline and disagreement.
+lendtable,2025Q2,1.0,0.2,0.5,0.25,0.2,0.8,0.75,0.8,0.7,Balanced view considering different perspectives
+investments non controlled non affiliated debt investments health care providers services dca investment,2025Q3,1.0,0.05,0.05,0.05,0.05,0.05,0.05,0.2,0.05,Balanced view considering moderate risk and stability signals.
+investments in affiliated portfolio companies first lien senior secured debt mmi,2024Q4,1.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Averaged probabilities from committee members with consideration of individual insights.
+maverick,2024Q3,1.0,0.15,0.15,0.05,0.15,0.15,0.15,0.25,0.15,Calibrated probabilities based on significant mark decline and high variance among lenders' valuations.
+ra outdoors,2025Q3,1.0,0.15,0.45,0.15,0.2,0.35,0.7,0.7,0.35,Balanced view considering moderate to severe markdowns from lenders.
+nakdcom one world ab 1,2024Q3,1.0,0.05,0.15,0.05,0.15,0.05,0.15,0.15,0.15,Moderate mark deterioration and high volatility typical for warrant investments
+newscycle solutions,2025Q2,1.0,0.15,0.35,0.15,0.3,0.25,0.35,0.6,0.25,Weighted average of committee members' probabilities considering their arguments.
+bluestem brands,2024Q4,1.0,0.15,0.5,0.25,0.3,0.4,0.75,0.7,0.4,Balanced view considering different perspectives on the borrower's risk.
+adept ag,2025Q3,1.0,0.05,0.2,0.15,0.15,0.25,0.25,0.3,0.25,Calibrated probability based on committee's diverse views
+gpnz ii gmbh,2024Q4,1.0,0.15,0.15,0.05,0.15,0.25,0.25,0.35,0.15,Balanced view considering stabilization but ongoing concerns and industry uncertainty
+mri software,2024Q4,1.0,0.05,0.1,0.05,0.05,0.05,0.15,0.15,0.05,Moderate marks with some decline and stable sponsor support indicate potential stress but no immediate distress.
+magenta security 3,2024Q4,1.0,0.05,0.1,0.05,0.15,0.05,0.15,0.2,0.05,"Balanced view considering moderate mark improvement and sponsor track record, but uncertainties due to lack of industry and maturity details."
+continental battery,2024Q4,1.0,0.15,0.25,0.15,0.2,0.25,0.45,0.6,0.2,Balanced view considering moderate mark decline and industry uncertainty.
+debt investments united states 1st lien senior secured debt lithium technologies,2024Q4,1.0,0.2,0.5,0.25,0.2,0.8,0.75,0.8,0.7,Balanced view considering different perspectives on the loan's risk.
+u s dollar media diversified production aptus 1724 gmbh first lien senior secured loan,2025Q3,1.0,0.15,0.5,0.25,0.2,0.6,0.6,0.6,0.6,Averaged probabilities from committee members considering the significant drop in marks and lenders' confidence.
+fpg,2024Q4,1.0,0.05,0.15,0.05,0.2,0.25,0.15,0.25,0.2,Weighted consensus on moderate credit risk with declining marks.
+first lien secured debt issuer name alpine ii 10 11 2022 maturity 11 30 2026 industry containers and packaging,2025Q3,1.0,0.05,0.1,0.05,0.15,0.25,0.1,0.2,0.15,Balanced view considering sponsor's strength and industry risks
+excelin home health,2025Q3,1.0,0.15,0.15,0.15,0.2,0.25,0.15,0.3,0.2,Weighted towards the most pessimistic view due to significant mark declines.
+debt investments beverages jp b,2025Q1,0.0,0.15,0.45,0.15,0.2,0.35,0.8,0.8,0.35,Weighted average of committee members' probabilities considering their expertise and provided information.
+aspire bakeries,2025Q2,0.0,0.05,0.1,0.05,0.05,0.05,0.15,0.15,0.1,Balanced view considering stable marks and mixed signals from the committee members.
+equity investments private companiesorecv,2025Q3,0.0,0.05,0.15,0.05,0.1,0.05,0.1,0.2,0.15,Balanced view considering moderate support and high uncertainty
+csg,2025Q3,0.0,0.05,0.05,0.05,0.05,0.05,0.1,0.05,0.05,Balanced view considering stable marks but risks from single lender and lack of industry data
+investments united states debt investments software services concord iii,2025Q3,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Balanced view considering low risk factors and uncertainties
+portfolio equity investments united states consumer products services rinse,2025Q1,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Calibrated probabilities based on committee members' assessments
+bulk lift international,2025Q1,0.0,0.05,0.05,0.05,0.05,0.05,0.1,0.1,0.1,Balanced view considering stable marks and mixed signals from BDCs.
+frontline road safety,2025Q3,0.0,0.05,0.15,0.05,0.15,0.05,0.15,0.15,0.05,Moderate marks stability with slight decline suggests potential stress but not severe.
+investment in unsecured note,2025Q3,0.0,0.05,0.15,0.05,0.05,0.05,0.15,0.15,0.15,Balancing moderate risk from marks and high interest rate spread with maturity risk.
+professional services evelyn violin finco guernsey investment type first lien secured debt,2025Q1,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,"Balanced view considering strong security, stable industry, and potential economic downturn."
+halo newco,2024Q3,0.0,0.05,0.15,0.05,0.15,0.15,0.15,0.25,0.15,Balanced view considering volatility and potential for further decline
+mc ventures,2025Q1,0.0,0.05,0.2,0.05,0.15,0.25,0.3,0.7,0.15,Weighted average of committee members' probabilities considering their expertise.
+health care providers services eating recovery center erc,2025Q2,0.0,0.15,0.35,0.15,0.2,0.4,0.65,0.7,0.35,Weighted average of committee members' probabilities considering their expertise.
+gamber johnson,2024Q3,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Balanced view considering stability and lack of industry/maturity details
+partnership capital growth investors iii,2025Q1,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Balanced view considering stable marks and uncertainties
+bausch lomb 1,2025Q2,0.0,0.05,0.075,0.05,0.1,0.05,0.1,0.2,0.05,Weighted average of committee members' probabilities with consideration of their arguments.
+preferred stocks healthcare apnimed,2025Q2,0.0,0.05,0.25,0.15,0.2,0.35,0.35,0.7,0.35,Calibrated probability based on committee's assessments
+aven,2025Q1,0.0,0.05,0.15,0.05,0.1,0.8,0.2,0.8,0.1,Calibrated probability based on weighted arguments from committee members.
+portfolio warrant investments united states biotechnology pendulum therapeutics,2024Q4,0.0,0.15,0.25,0.05,0.15,0.8,0.1,0.9,0.15,Balanced view considering significant rebound but high volatility and potential distress.
+slf v ad1,2024Q3,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Moderate risk based on stable marks and single lender exposure
+fls,2024Q3,0.0,0.05,0.2,0.15,0.15,0.25,0.25,0.3,0.25,Balanced view considering moderate to significant mark deterioration without clear distress.
+galls,2025Q1,0.0,0.05,0.15,0.05,0.05,0.05,0.05,0.05,0.05,Moderate risk with stable marks but lack of industry data and slight premiums.
+ansira partners ii,2024Q4,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Calibrated probabilities based on committee's arguments and stable marks.
+first brands member,2024Q3,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Consensus based on stable marks but lack of industry and instrument details.
+american residential services and aragorn,2025Q1,0.0,0.05,0.15,0.05,0.1,0.25,0.1,0.2,0.15,Balanced view considering significant mark improvement and risks from lack of industry and business details.
+independent power renewable electricity producers solarplicity,2025Q2,0.0,0.05,0.15,0.05,0.1,0.05,0.2,0.2,0.1,Balanced view considering sponsor's optimism and credit skeptic's concerns
+us corporate debt 1st lien senior secured debt ranger,2025Q1,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Averaged probabilities from committee members with consideration for their expertise.
+springfield,2025Q3,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Balanced view considering stable fair value and uncertain details
+refresco,2025Q1,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Averaged probabilities from committee members considering their respective concerns and lack of data.
+bella,2025Q2,0.0,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,Moderate support from lenders and stable marks suggest low immediate risk but high uncertainty due to lack of industry and maturity details.

@@ -1,0 +1,4 @@
+__pycache__/
+bdc_data/
+*.parquet
+ledger/*.csv

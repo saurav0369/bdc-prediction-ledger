@@ -1,0 +1,10 @@
+{
+ "written_utc": "2026-11-29",
+ "purpose": "Addendum to ledger round 1: pre-registered lender tests R1, F1, F2. Hash these before any test runs.",
+ "files": {
+  "prereg_round1_addendum.md": "2f91f26403ef58eb3feeb6e4d13055b7eb9558a084a85ef76066ec684ec1ff65",
+  "frozen/manager_map_v2.csv": "6fc7b72aded3b3e77e663e21ca9295e8bcc03e0a1f87343bdcf8eb7f26d444e0",
+  "frozen/manager_optimism_first_lien.csv": "2231d82958343a59828fa9e7125459191cff443712f483ff840d65c08a7641de",
+  "frozen/manager_staleness.csv": "21d5ce0eea0d4a0c249dd494e40c77dbc5a9acd96d907112b73613724145a69e"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "_provenance": "Transcribed from Kaggle outputs results_step6.md / step6_checks.json (step 6) and results_step7.md / step7_check.json (step 7), user-uploaded 2026-11-28/29.",
+ "checkA_boost_minus_lowest_lender": [0.060, 0.023, 0.102],
+ "importance_permutation_drop": {"mark_mean": 0.080, "rate": 0.016, "mark_min": 0.012, "d_mark": 0.004},
+ "auc_feature_groups": {"marks_only": 0.886, "terms_only": 0.660, "all": 0.905},
+ "checkB_step6": {"rows_before": 69163, "rows": 25709, "lenders": 38, "spearman": [0.35, -0.00, 0.64], "pass": false},
+ "checkB_step7_corrected_map": {"rows": 25703, "lenders": 38, "managers_matched": 138, "spearman": [0.34850640113798004, -0.0034085393362323457, 0.6360744572725953], "pass": false}
+}

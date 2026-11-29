@@ -1,0 +1,61 @@
+borrower_key,quarter,y,single,committee,r1_sponsor_advocate,r2_sponsor_advocate,r1_credit_skeptic,r2_credit_skeptic,r1_workout_specialist,r2_workout_specialist,committee_reason
+tjc spartech,2024Q4,1.0,0.0016,0.01,0.0015,0.0031,0.005,0.0031,0.05,0.015,"Balanced view considering low industry exposure, stable lending environment, and risks from low marks and concentration."
+securus technologies,2025Q1,1.0,0.0016,0.02,0.015,0.015,0.02,0.01,0.05,0.02,"Balanced view from the workout specialist, averaging sponsor's optimism and credit skeptic's concerns."
+debt investments software and annex cloud,2024Q4,1.0,0.0015,0.05,0.02,0.05,0.05,0.02,0.25,0.02,Balanced view considering sponsor advocate and credit skeptic's perspectives.
+debt investments paper and forest products alpine ii,2025Q1,1.0,0.0016,0.025,0.02,0.03,0.05,0.02,0.25,0.02,Balanced view considering moderate marks down and significant disagreement among lenders.
+prototek,2024Q3,1.0,0.0016,0.03,0.02,0.05,0.05,0.02,0.05,0.02,Balanced view considering moderate risk from recent trends but not extreme pessimism.
+communications equipment mitel networks mln us investment type second lien secured debt,2024Q4,1.0,0.0016,0.015,0.0025,0.015,0.0025,0.01,0.05,0.015,Calibrated probability between individual estimates considering the second lien status and limited lender support.
+wholesale abracon,2024Q4,1.0,0.0016,0.03,0.005,0.03,0.02,0.02,0.05,0.0031,Balanced view considering sponsor's optimism and credit skeptic's caution.
+sdc us smilepay spv,2025Q2,1.0,0.0016,0.05,0.05,0.05,0.95,0.95,0.95,0.05,Balanced view considering operational challenges and moderate risk
+non controlled non affiliate investments wholesale abracon,2024Q4,1.0,0.0016,0.01,0.015,0.02,0.05,0.01,0.05,0.01,Weighted average of committee members' probabilities.
+nbg home,2024Q3,1.0,0.0016,0.01,0.015,0.01,0.015,0.02,0.05,0.02,Moderate improvement in marks but still below cost.
+integrated efficiency solutions,2024Q4,1.0,0.0016,0.01,0.015,0.03,0.05,0.01,0.25,0.01,Balanced view considering moderate mark decline and lack of clear default pattern.
+debt investments software and khoros,2024Q3,1.0,0.005,0.35,0.05,0.15,0.25,0.9,0.9,0.25,Balancing the pessimism of credit_skeptic and the cautious optimism of sponsor_advocate and workout_specialist.
+lendtable,2025Q2,1.0,0.0016,0.08,0.05,0.25,0.25,0.05,0.85,0.08,"Balanced view considering the significant markdown and lender disagreement, but not extreme pessimism."
+investments non controlled non affiliated debt investments health care providers services dca investment,2025Q3,1.0,0.0016,0.0,0.0015,0.00195,0.0015,0.0019,0.015,0.005,Consistent lender valuations and low industry risk suggest stable performance.
+investments in affiliated portfolio companies first lien senior secured debt mmi,2024Q4,1.0,0.0015,0.0,0.0015,0.00156,0.0015,0.0015,0.05,0.005,Stable fair value and limited lender disagreement suggest low risk.
+maverick,2024Q3,1.0,0.0016,0.02,0.0025,0.0156,0.005,0.0015,0.05,0.015,Moderate consensus on slight mark deterioration with low default probability.
+ra outdoors,2025Q3,1.0,0.0016,0.03,0.015,0.03,0.05,0.02,0.25,0.01,Moderate decline in marks across lenders suggests potential financial stress.
+nakdcom one world ab 1,2024Q3,1.0,0.0016,0.01,0.05,0.01,0.005,0.05,0.05,0.05,Balanced view considering slight improvement and lack of context.
+newscycle solutions,2025Q2,1.0,0.0016,0.02,0.02,0.03,0.02,0.015,0.05,0.015,Weighted average of committee members' probabilities considering their expertise.
+bluestem brands,2024Q4,1.0,0.005,0.1,0.02,0.1,0.15,0.02,0.25,0.15,Balanced view considering significant markdowns and disagreement among lenders.
+adept ag,2025Q3,1.0,0.0016,0.01,0.015,0.015,0.02,0.01,0.05,0.01,Balancing sponsor_advocate's resilience view with credit_skeptic's caution and workout_specialist's trend analysis.
+gpnz ii gmbh,2024Q4,1.0,0.0016,0.03,0.015,0.03,0.05,0.02,0.25,0.01,"Moderate decline in marks with no clear distress, but industry uncertainty poses risks."
+mri software,2024Q4,1.0,0.0016,0.0,0.0015,0.001,0.0025,0.0031,0.02,0.0016,Stable marks close to cost with low historical default rate and minor volatility.
+magenta security 3,2024Q4,1.0,0.0016,0.01,0.015,0.01,0.015,0.0094,0.05,0.01,"Moderate fair value improvement and low leverage, but high uncertainty due to lack of industry and maturity details."
+continental battery,2024Q4,1.0,0.0016,0.02,0.02,0.02,0.02,0.02,0.15,0.02,Moderate consensus on declining marks with some uncertainty.
+debt investments united states 1st lien senior secured debt lithium technologies,2024Q4,1.0,0.0016,0.15,0.05,0.15,0.8,0.85,0.85,0.05,Moderate mark deterioration and disagreement among lenders suggest some risk but not extreme.
+u s dollar media diversified production aptus 1724 gmbh first lien senior secured loan,2025Q3,1.0,0.0016,0.5,0.05,0.05,0.9,0.9,0.9,0.05,Averaged probabilities from committee members with consideration of significant markdowns.
+fpg,2024Q4,1.0,0.0016,0.02,0.0025,0.015,0.015,0.005,0.05,0.015,Moderate mark declines across some lenders suggest caution but not severe distress.
+first lien secured debt issuer name alpine ii 10 11 2022 maturity 11 30 2026 industry containers and packaging,2025Q3,1.0,0.0016,0.01,0.0025,0.00156,0.0025,0.01,0.05,0.01,Weighted average of committee members' probabilities considering their arguments.
+excelin home health,2025Q3,1.0,0.0016,0.03,0.02,0.03,0.05,0.0128,0.05,0.015,Balanced view considering moderate decline and mixed opinions.
+debt investments beverages jp b,2025Q1,0.0,0.0016,0.03,0.015,0.03,0.05,0.01,0.08,0.01,Calibrated probability based on declining marks and historical default rates.
+aspire bakeries,2025Q2,0.0,0.0016,0.005,0.005,0.0031,0.005,0.003,0.015,0.005,Balanced view considering stable marks and industry risk
+equity investments private companiesorecv,2025Q3,0.0,0.0016,0.02,0.0015,0.015,0.0015,0.015,0.05,0.005,Balanced view considering low industry exposure and single lender concentration.
+csg,2025Q3,0.0,0.0016,0.02,0.0015,0.0156,0.001,0.015,0.015,0.00195,Balanced view considering low risk factors but slight valuation concern.
+investments united states debt investments software services concord iii,2025Q3,0.0,0.0016,0.0015625,0.0015,0.00156,0.001,0.0015,0.015,0.0015,Balanced view with slight lean towards stability from BDCs
+portfolio equity investments united states consumer products services rinse,2025Q1,0.0,0.0016,0.00156,0.0015,0.0015,0.001,0.0015,0.001,0.0,Balanced view from committee members with slight lean towards stability
+bulk lift international,2025Q1,0.0,0.0016,0.01,0.0015,0.0031,0.005,0.015,0.015,0.0015,"Balanced view considering low historical event rate and strong BDC support, but with some uncertainty due to lack of industry context."
+frontline road safety,2025Q3,0.0,0.0016,0.01,0.0015,0.0031,0.005,0.0031,0.015,0.0016,Moderate confidence in stable marks and low historical event rate.
+investment in unsecured note,2025Q3,0.0,0.0016,0.01,0.0015,0.01,0.015,0.015,0.02,0.0156,Balanced view considering slight mark fluctuations and low historical default rate
+professional services evelyn violin finco guernsey investment type first lien secured debt,2025Q1,0.0,0.0016,0.005,0.0015,0.0015,0.0015,0.0015,0.01,0.01,Weighted average of committee members' probabilities considering their arguments.
+halo newco,2024Q3,0.0,0.0016,0.01,0.015,0.01,0.015,0.01,0.05,0.02,Moderate disagreement among committee members with slight lean towards credit risk.
+mc ventures,2025Q1,0.0,0.0016,0.01,0.015,0.03,0.05,0.01,0.05,0.01,Balanced view considering volatility without clear trend of severe deterioration.
+health care providers services eating recovery center erc,2025Q2,0.0,0.0016,0.15,0.05,0.15,0.15,0.25,0.25,0.05,Weighted average of members' probabilities considering their arguments.
+gamber johnson,2024Q3,0.0,0.0016,0.0,0.0015,0.0,0.001,0.0,0.005,0.00156,Stable fair value marks and low historical default rate suggest low risk of near-term issues.
+partnership capital growth investors iii,2025Q1,0.0,0.0016,0.0,0.001,0.00195,0.001,0.00195,0.001,0.0,High and consistent fair value marks with no industry context or significant lender concerns.
+bausch lomb 1,2025Q2,0.0,0.0016,0.0,0.001,0.0,0.001,0.0,0.05,0.0,Strong lender support and stable marks indicate low risk of immediate or near-term distress.
+preferred stocks healthcare apnimed,2025Q2,0.0,0.0016,0.05,0.02,0.05,0.05,0.02,0.25,0.02,Balanced view considering significant mark decline and lender disagreement.
+aven,2025Q1,0.0,0.0016,0.01,0.015,0.02,0.8,0.01,0.85,0.01,Balanced view considering advocate's market conditions and skeptics' concerns
+portfolio warrant investments united states biotechnology pendulum therapeutics,2024Q4,0.0,0.0016,0.02,0.02,0.02,0.9,0.015,0.95,0.05,Balanced view considering sponsor resilience and high volatility signals
+slf v ad1,2024Q3,0.0,0.0016,0.0,0.0015,0.00156,0.001,0.0015,0.01,0.0,Stable lender marks and few lenders indicate very low risk of default.
+fls,2024Q3,0.0,0.0016,0.02,0.02,0.02,0.02,0.02,0.25,0.015,"Moderate mark decline across lenders suggests potential stress, but no immediate severe distress."
+galls,2025Q1,0.0,0.0016,0.00195,0.0025,0.0031,0.005,0.00195,0.015,0.00156,Balanced view from advocates and skeptics with slight optimism.
+ansira partners ii,2024Q4,0.0,0.0016,0.005,0.0015,0.00195,0.001,0.005,0.005,0.0156,Balanced view considering moderate agreement and some uncertainty.
+first brands member,2024Q3,0.0,0.0016,0.0015,0.0015,0.00195,0.001,0.00156,0.005,0.00156,"Balanced view considering stable marks and low historical event rate, but lacking critical borrower and industry details."
+american residential services and aragorn,2025Q1,0.0,0.0016,0.05,0.02,0.05,0.05,0.003,0.05,0.01,Weighted average of committee members' probabilities considering their arguments.
+independent power renewable electricity producers solarplicity,2025Q2,0.0,0.0016,0.01,0.01,0.01,0.01,0.01,0.05,0.01,Balanced view considering sponsor's resilience and sector concerns.
+us corporate debt 1st lien senior secured debt ranger,2025Q1,0.0,0.0016,0.0,0.0015,0.00195,0.001,0.00195,0.001,0.0015,Low historical default rate and stable lender valuations suggest very low risk of hard credit event.
+springfield,2025Q3,0.0,0.0016,0.0,0.001,0.00195,0.001,0.00195,0.001,0.00195,"No recent mark deterioration, but missing critical details"
+refresco,2025Q1,0.0,0.0016,0.0158,0.001,0.016,0.001,0.0015,0.01,0.00195,Weighted average of committee members' probabilities with consideration of individual arguments.
+bella,2025Q2,0.0,0.0016,0.01,0.0015,0.0,0.001,0.01,0.01,0.0,Moderate consensus on low risk with slight pessimism from credit_skeptic.

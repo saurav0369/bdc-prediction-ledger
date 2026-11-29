@@ -1,0 +1,12 @@
+{
+ "round": 1,
+ "sealed_utc": "2026-11-27T23:56:14.171318+00:00",
+ "as_of_quarter": "2026Q3",
+ "predicts": "event in 2026Q4 (next quarter)",
+ "rows": 1082,
+ "file": "ledger_round1.csv (withheld until 2026Q4 outcomes are available)",
+ "sha256": "083f97a3d4f50da4d18ad9a0be958fac7d2177af039dadeb7e41aa06ed65c737",
+ "scoring_rules_file": "ledger_round1_scoring_rules.md",
+ "scoring_rules_sha256": "d4b4242c0e709416f823e1e5b1e9393bc9328b36775643d56c3b318120d7e43d",
+ "code_md5": {"bdc_audit.py": "4332d41b5fbf4ead1a4a6e8472d2454b", "baselines.py": "43c4766c219b535b3e7216b24c3c6420", "bwm.py": "fed1b739381a0dbde851cc7ee2738a5a", "evaluate.py": "7c4a2276f05d9742f00360cb7c21e6e1"}
+}
