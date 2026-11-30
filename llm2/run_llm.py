@@ -27,7 +27,8 @@ class DailyLimit(Exception):
 
 class Groq:
     def __init__(self, model):
-        self.model, self.key = model, os.environ['GROQ_API_KEY']
+        self.model, self.key = model, os.environ.get('GROQ_API_KEY', '').strip()
+        print(f'key present: {bool(self.key)}, length {len(self.key)}, starts with gsk_: {self.key.startswith("gsk_")}', flush=True)
         self.window = deque()          # (time, tokens) in the last 60 s
         self.calls = 0
 
