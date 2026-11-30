@@ -1,0 +1,13 @@
+{
+ "holdout_rows": 11193,
+ "holdout_events": 96,
+ "sample": 400,
+ "sample_events": 96,
+ "committee_subset": 120,
+ "base_rate_train": 0.009095719216911487,
+ "base_rate_line": "Context: in this dataset, about 0.91% of loans like this one have such an event in any given quarter (roughly 1 in 110).",
+ "prompts_v2_sha256": "f2c08cbe0c9d15fbc7905a08b7bae56eec091bf08c318d54c42bbad1a7dbf057",
+ "cases_sha256": "4ebb1d366e416aa2473819ef20954c668b09870a2ff8526cb68257c1d7c794eb",
+ "labels_sha256": "f84944f4e82f4357c5b770bc98056071dae70888ea3a01e97ef2871edf6901dd",
+ "mean_case_chars": 654.34
+}
