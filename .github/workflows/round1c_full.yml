@@ -1,0 +1,51 @@
+name: Ledger round 1c full seal
+
+# See ledger/prereg_round1c_amendment.md. Seals once, when 2026Q3 is complete and 2026Q4 has not started.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  seal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: {WORKDIR: /tmp/round1c_work}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Already sealed?
+        id: done
+        run: if [ -f ledger/round1c_full/manifest.json ]; then echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.done.outputs.yes != '1'
+        with: {python-version: "3.11"}
+      - if: steps.done.outputs.yes != '1'
+        run: pip install numpy pandas scipy scikit-learn pyarrow requests cryptography opentimestamps-client
+      - name: Build panel and check the trigger
+        id: gate
+        if: steps.done.outputs.yes != '1'
+        run: |
+          python src/bdc_audit.py --out "$WORKDIR/bdc_data" --user-agent "Saurav Sharma sauravsharma0369@gmail.com" > /dev/null
+          python - <<'E'
+          import os, pandas as pd
+          p = pd.read_parquet(os.path.join(os.environ['WORKDIR'], 'bdc_data', 'panel.parquet'))
+          latest = sorted(p.quarter.unique())[-1]; n = p[p.quarter == '2026Q3'].cik.nunique()
+          go = latest == '2026Q3' and n >= 150
+          print(f'latest quarter {latest}; BDCs with 2026Q3 filings: {n}; seal now: {go}')
+          open(os.environ['GITHUB_OUTPUT'], 'a').write(f'go={int(go)}\n')
+          E
+      - name: Seal
+        if: steps.gate.outputs.go == '1'
+        run: |
+          python ledger/round1c/forecast.py
+          mkdir -p ledger/round1c_full
+          for f in backtest.md backtest.json manifest.json forecasts.enc.json; do cp ledger/round1c/$f ledger/round1c_full/$f; done
+          git checkout -- ledger/round1c
+          ots stamp "$WORKDIR/ledger_round1c.csv" && cp "$WORKDIR/ledger_round1c.csv.ots" ledger/round1c_full/ledger_round1c_full.csv.ots || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger/round1c_full
+          git commit -m "Ledger round 1c full: sealed (encrypted) mark-change forecasts on complete 2026Q3 data"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
