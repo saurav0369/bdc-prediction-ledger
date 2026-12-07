@@ -17,6 +17,7 @@ import prompts_v2 as P
 import committee as C
 C.P = P
 SETUPS = ['single_br', 'single', 'committee_br']   # fixed priority order
+COMMITTEE_ALL = True   # step 2b (llm2/PREREGISTRATION_2b.md): committee on all 400 cases, not only the 120-case subset
 URL = 'https://api.groq.com/openai/v1/chat/completions'
 TPM_SAFE = 7000
 
@@ -126,7 +127,7 @@ def main():
         for setup in SETUPS:
             path = os.path.join(odir, f'{setup}.jsonl')
             done = {json.loads(l)['case_id'] for l in open(path)} if os.path.exists(path) else set()
-            todo = [c for c in cases if c['case_id'] not in done and (setup != 'committee_br' or c['case_id'] in sub)]
+            todo = [c for c in cases if c['case_id'] not in done and (setup != 'committee_br' or COMMITTEE_ALL or c['case_id'] in sub)]
             print(f'{setup}: {len(done)} done, {len(todo)} to do', flush=True)
             for c in todo:
                 if time.time() > t_end:
