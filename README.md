@@ -6,30 +6,35 @@ U.S. business development companies (BDCs) report a fair value for every private
 
 ## Sealed rounds
 
-**Addendum (2026-11-29):** pre-registered lender tests R1, F1 and F2, with frozen manager scores: [`ledger/prereg_round1_addendum.md`](ledger/prereg_round1_addendum.md), SHA-256 `2f91f26403ef58eb3feeb6e4d13055b7eb9558a084a85ef76066ec684ec1ff65`. Hashes of the frozen inputs are in [`ledger/prereg_round1_addendum_manifest.json`](ledger/prereg_round1_addendum_manifest.json).
+| Round | Sealed (UTC) | As of | Predicts | Rows | Commitment | Status |
+|---|---|---|---|---|---|---|
+| 1 | 2026-11-27 23:56 | 2026Q3 | 2026Q4 deep markdowns, all models | 1,082 | predictions SHA-256 `083f97a3d4f50da4d18ad9a0be958fac7d2177af039dadeb7e41aa06ed65c737`; scoring rules `d4b4242c0e709416f823e1e5b1e9393bc9328b36775643d56c3b318120d7e43d`; OpenTimestamps proof in [`ledger/timestamps/`](ledger/timestamps/) | Sealed; reveal after the 2026Q4 filings |
+| 1c | 2026-12-07 10:43 | 2026Q3 | 2026Q4 mark change per holding | 911 (3 BDCs) | encrypted file, plaintext hash and manifest in [`ledger/round1c/`](ledger/round1c/); rules [`ledger/prereg_round1c.md`](ledger/prereg_round1c.md) | Sealed (encrypted commit-reveal); key published at scoring |
+| 1c-full | automatic | 2026Q3 | same, all BDCs | — | [`ledger/prereg_round1c_amendment.md`](ledger/prereg_round1c_amendment.md); runs daily until 150+ BDCs have 2026Q3 data | Waiting for SEC data |
 
-| Round | Sealed (UTC) | As of | Predicts | Rows | Predictions SHA-256 | Scoring rules SHA-256 | Status |
-|---|---|---|---|---|---|---|---|
-| 1 | 2026-11-27 23:56 | 2026Q3 | 2026Q4 events | 1,082 | `083f97a3d4f50da4d18ad9a0be958fac7d2177af039dadeb7e41aa06ed65c737` | `d4b4242c0e709416f823e1e5b1e9393bc9328b36775643d56c3b318120d7e43d` | Sealed; reveal after the 2026Q4 filings |
-
-The predictions file is withheld until its outcomes can be observed. Its scoring rules are published in full in [`ledger/`](ledger/), and were fixed before any outcome existed. Round 1 covers only the BDCs whose 2026Q3 filings were in the SEC data at sealing, so it is expected to be underpowered. It tests the sealing process.
+Forward lender tests R1, F1 and F2 are pre-registered in [`ledger/prereg_round1_addendum.md`](ledger/prereg_round1_addendum.md) (SHA-256 `2f91f264…ff65`). Since 2026-12-08 every version of every pre-registration file gets an OpenTimestamps (Bitcoin) proof automatically: [`ledger/timestamps/prereg/`](ledger/timestamps/prereg/).
 
 ## Results so far
 
-**2026 fresh holdout.** The model was trained on data to 2025 and tested on 2026Q1–Q2 outcomes it never saw: debt holdings only, 11,193 borrower-quarters, 96 events. Gradient boosting ranks next-quarter deep markdowns at **AUC 0.905 [0.872, 0.938]**, with a Brier score below the base rate's. The pass bar was written before the run. Full tables: [`results/holdout_2026/`](results/holdout_2026/).
+**2026 fresh holdout.** Trained on data to 2025Q3, tested on 2026Q1–Q2 debt holdings it never saw (11,193 borrower-quarters, 96 events). Gradient boosting ranks next-quarter deep markdowns at **AUC 0.905 [0.872, 0.938]**, beats ranking by the current mark by **+0.062 [+0.025, +0.106]** and by the lowest lender's mark by **+0.060 [+0.023, +0.102]**. Bars were written before each run. [`results/holdout_2026/`](results/holdout_2026/), [`results/robustness/`](results/robustness/).
 
-**LLM roleplay committees (pilot, 60 cases).** A 7B open-weights model is used both as a single analyst and as a three-persona committee with a chair. It overstated non-accrual risk by 31–64×. Stating the base rate in the prompt either collapsed the single analyst onto that rate (AUC 0.50) or left the committee ranking significantly worse than boosting. The chair also ranked worse than a plain average of its own members. Details: [`results/pilot_llm/`](results/pilot_llm/).
+**LLM analysts vs the data model (pre-registered, 400 cases).** gpt-oss-120b and gpt-oss-20b, as single analysts with and without the base rate, and as three-persona committees. Pre-registration [`llm2/PREREGISTRATION.md`](llm2/PREREGISTRATION.md); results [`results/step2/results.md`](results/step2/results.md).
+- Boosting ranks significantly better than every single-analyst setup (LLM AUC 0.64–0.81 vs 0.91). Single analysts are no better than the current mark (0.85).
+- Committees (120 cases): boosting significantly better for 20B; **no difference shown for 120B** (+0.055 [−0.004, +0.120]). As pre-registered, the paper's title now names single analysts.
+- The LLM adds no information as an extra input to boosting (+0.006 [−0.001, +0.013]).
+- On loans still marked ≥ 90%, the LLMs are near chance (0.45–0.59); boosting 0.78.
+- **Erratum:** an early report said committees were better calibrated than the base rate; that used wrong weights on the committee subset and is withdrawn. [`results/step2/ERRATUM.md`](results/step2/ERRATUM.md).
+- **Running:** committees on all 400 cases (step 2b), pre-registered with a disclosed reason: [`llm2/PREREGISTRATION_2b.md`](llm2/PREREGISTRATION_2b.md).
 
-**Robustness of the holdout result.** Boosting beats ranking loans by their current mark by **+0.062 [+0.025, +0.106]** AUC and by the lowest lender's mark by **+0.060 [+0.023, +0.102]**. Feature importance shows the gain comes mostly from a nonlinear reading of the mark history (marks alone: 0.886), then the coupon; loan terms alone give 0.660. Details: [`results/robustness/`](results/robustness/).
+**Why the LLMs fail (exploratory, post hoc).** Told the base rate, the analysts mostly repeat it; without it, one answer (5%) covers 57–75% of loans; committee gains come from averaging personas, not debate; on healthy-looking loans they give one answer and ignore the coupon and lender disagreement. [`results/exploratory/`](results/exploratory/).
 
 **What did not work.**
-- The state-space "borrower world model" ranked significantly worse than gradient boosting in every test.
-- Lender disagreement did not significantly predict markdowns on still-healthy loans.
-- Lender marking persistence: a lender's position relative to peers on shared first-lien loans correlates across periods (Spearman 0.41 [0.07, 0.65]), but most of that overlap is between funds of the same manager. Excluding same-manager peers gives 0.35 [−0.00, 0.64] across 38 lenders, which fails the pre-registered bar. A rerun with a corrected manager map gave the same result. Lender-level persistence is not established.
+- **Shadow NAV** (pre-registered): loan-level forecasts did not become fund-level markdown forecasts (top-5% dollar capture +0.013 [−0.006, +0.026]; fund-level Spearman 0.135 [−0.07, +0.34]). [`shadow/results.md`](shadow/results.md).
+- **Lender and manager marking style:** fund-level persistence fails once same-manager peers are excluded (0.35 [−0.00, 0.64]); manager level passes narrowly (0.52 [0.01, 0.86]) but fails on disjoint borrowers (R1: −0.17 [−0.68, 0.49]). Not established.
+- The state-space "borrower world model" ranked significantly worse than boosting in every test.
+- An earlier 60-case pilot with a 7B model showed the same LLM pattern: [`results/pilot_llm/`](results/pilot_llm/).
 
-- Manager level (step 8): first-lien marking position persists narrowly, 0.52 [0.01, 0.86] across 20 managers; all debt fails; staleness persistence is underpowered (14 managers). This was the fourth look at persistence, so it is suggestive only. Test R1 checks whether it survives on disjoint borrowers.
-
-All of these are reported as they came out.
+All results are reported as they came out.
 
 ## Reproduce
 
@@ -47,6 +52,8 @@ Each notebook in [`notebooks/`](notebooks/) is self-contained: it embeds the cod
 | `08_manager_and_staleness.ipynb` | Manager-level persistence and staleness, with permutation and planted-bias controls | About 25 min on CPU |
 | `09_disjoint_check_R1.ipynb` | Pre-registered test R1: manager persistence on borrowers not co-held in the earlier period | About 20 min on CPU |
 
+Later steps run on GitHub Actions with no local machine: [`.github/workflows/`](.github/workflows/) (`llm2.yml` LLM runs via the Groq API, `shadow.yml`, `round1c.yml`, `round1c_full.yml`, `stamp_prereg.yml`). Each result folder holds its scoring script.
+
 `01` embeds an earlier `baselines.py` (md5 `f19e6a01…`). The newer one adds only the deep-markdown label, which `01` does not use.
 
 ## Layout
@@ -54,17 +61,19 @@ Each notebook in [`notebooks/`](notebooks/) is self-contained: it embeds the cod
 src/        data pipeline (bdc_audit.py), labels and models (baselines.py, bwm.py), LLM harness (prompts.py, committee.py, llm_run.py)
 notebooks/  the Kaggle runs above
 ledger/     scoring rules and manifests for sealed rounds (predictions withheld until reveal)
-results/    per-case LLM pilot predictions, analysis script, holdout tables, robustness checks and the manager map
+llm2/       pre-registered LLM test: cases, labels, prompts, runner, scoring, per-case outputs
+shadow/     pre-registered shadow NAV test
+results/    holdout tables, robustness checks, LLM results and erratum, exploratory analyses, pilot
 ```
 
 ## Limitations
 - Labels are built from public filings. The non-accrual flag is recovered from footnotes, whose tagging changed in 2026. The deep-markdown label is built from marks, and so are the features.
-- The LLM comparison is a 60-case pilot with one 7B model. It makes no claim about frontier models.
+- The LLM tests use two open models (gpt-oss-120b, gpt-oss-20b) and one 7B pilot model, zero-shot. They make no claim about frontier models or about LLMs given labelled examples.
 - The 2026 holdout was analysed in several successive runs, so it is not a single untouched test.
 - The manager map is built from fund names and may still miss affiliations. Lender deviations are relative statistics from public filings, not evidence about any lender's valuation practices or intent.
 - Nothing here is investment advice.
 
 ## Disclosure
-Code, analysis and documentation were written with the help of Claude (Anthropic) models, under the author's direction. No part of this work has been externally peer reviewed.
+Code, analysis and documentation were written with the help of Claude (Anthropic) models, under the author's direction. A separate Claude session reviewed the results adversarially (an in-project AI reading, not peer review). No part of this work has been externally peer reviewed.
 
 **Author:** Saurav Sharma · sauravsharma0369@gmail.com · ORCID [0009-0009-7002-9865](https://orcid.org/0009-0009-7002-9865)
