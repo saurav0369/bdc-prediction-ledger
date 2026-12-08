@@ -50,6 +50,10 @@ for m in MODELS:
     for name in ['all 400 (primary)', '280 new only (no bar)']:
         df = L.loc[c.index].copy(); df['p'] = c
         if name.startswith('280'): df = df[~df.committee_subset]
+        # Amendment 2026-12-08 (llm2/PREREGISTRATION_2b_amendment.md): weights make each sample represent the holdout.
+        # On all 400 cases this equals the original weights (events 1, non-events 36.50).
+        N1 = int(L.y.sum()); N0 = float(L[L.y == 0].weight.sum())
+        df['weight'] = np.where(df.y == 1, N1 / df.y.sum(), N0 / (1 - df.y).sum())
         h1 = boot(df, lambda d: auc(d.y, d.boosting) - auc(d.y, d.p))
         h2 = boot(df, lambda d: brier(d.y, d.p, d.weight) - brier(d.y, d.base_rate_model, d.weight))
         R[m][name] = dict(n=len(df), events=int(df.y.sum()), auc_c=auc(df.y, df.p), auc_b=auc(df.y, df.boosting), h1=h1, h2=h2,
