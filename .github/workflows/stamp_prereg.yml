@@ -1,0 +1,33 @@
+name: Timestamp pre-registrations
+
+# Every version of every pre-registration gets an OpenTimestamps (Bitcoin) proof of its SHA-256,
+# so the order "pre-registration before results" does not rest on git commit times alone.
+on:
+  push:
+    paths: ['**/PREREGISTRATION*.md', 'ledger/prereg_*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install opentimestamps-client
+      - name: Stamp new versions
+        run: |
+          mkdir -p ledger/timestamps/prereg
+          for f in $(git ls-files '*PREREGISTRATION*.md' 'ledger/prereg_*.md'); do
+            h=$(sha256sum "$f" | cut -d' ' -f1)
+            out="ledger/timestamps/prereg/$(echo "$f" | tr '/' '_').$h.ots"
+            [ -f "$out" ] && continue
+            cp "$f" "/tmp/$h" && ots stamp "/tmp/$h" && cp "/tmp/$h.ots" "$out" && echo "stamped $f $h"
+          done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger/timestamps/prereg
+          git commit -m "OpenTimestamps proofs for pre-registration versions" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
