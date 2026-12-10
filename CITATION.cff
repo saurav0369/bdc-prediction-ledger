@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code, data or the sealed forecasts, please cite it as below."
+title: "LLM Analysts Versus a Data Model on Real Private-Credit Outcomes: A Pre-Registered Test, an Analysis of Why the LLMs Fail, and a Sealed Forecasting Ledger"
+authors:
+  - family-names: Sharma
+    given-names: Saurav
+    email: sauravsharma0369@gmail.com
+    orcid: "https://orcid.org/0009-0009-7002-9865"
+repository-code: "https://github.com/saurav0369/bdc-prediction-ledger"
+license: MIT
+version: "0.3"
+date-released: "2026-12-10"
+keywords: [private credit, business development companies, forecasting, pre-registration, LLM evaluation, SEC filings]
