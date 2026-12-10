@@ -1,0 +1,27 @@
+name: Upgrade timestamp proofs
+
+# OpenTimestamps proofs start as calendar promises; once the calendars' Bitcoin
+# transaction confirms, `ots upgrade` adds the block attestation to each proof.
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install opentimestamps-client
+      - name: Upgrade
+        run: |
+          for f in $(git ls-files '*.ots'); do ots upgrade "$f" || true; rm -f "$f.bak"; done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A ledger
+          git commit -m "Upgrade timestamp proofs" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
