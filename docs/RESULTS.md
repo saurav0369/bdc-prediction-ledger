@@ -1,0 +1,32 @@
+# Results in detail
+
+Every test with a bar set in advance is also listed, with dates, in [SCOREBOARD.md](SCOREBOARD.md).
+
+
+**2026 fresh holdout.** Trained on data to 2025Q3, tested on 2026Q1–Q2 debt holdings it never saw (11,193 borrower-quarters, 96 events). Gradient boosting ranks next-quarter deep markdowns at **AUC 0.905 [0.872, 0.938]**, beats ranking by the current mark by **+0.062 [+0.025, +0.106]** and by the lowest lender's mark by **+0.060 [+0.023, +0.102]**. Bars were written before each run. [`results/holdout_2026/`](../results/holdout_2026/), [`results/robustness/`](../results/robustness/).
+
+**LLM analysts vs the data model (pre-registered, 400 cases).** gpt-oss-120b and gpt-oss-20b, as single analysts with and without the base rate, and as three-persona committees. Pre-registration [`llm2/PREREGISTRATION.md`](../llm2/PREREGISTRATION.md); results [`results/step2/results.md`](../results/step2/results.md).
+- Boosting ranks significantly better than every single-analyst setup (LLM AUC 0.64–0.81 vs 0.91). Single analysts are no better than the current mark (0.85).
+- Committees (120 cases): boosting significantly better for 20B; **no difference shown for 120B** (+0.055 [−0.004, +0.120]). As pre-registered, the paper's title now names single analysts.
+- The LLM adds no information as an extra input to boosting (+0.006 [−0.001, +0.013]).
+- On loans still marked ≥ 90%, the LLMs are near chance (0.45–0.59); boosting 0.78.
+- **Erratum:** an early report said committees were better calibrated than the base rate; that used wrong weights on the committee subset and is withdrawn. [`results/step2/ERRATUM.md`](../results/step2/ERRATUM.md).
+- **Running:** committees on all 400 cases (step 2b), pre-registered with a disclosed reason: [`llm2/PREREGISTRATION_2b.md`](../llm2/PREREGISTRATION_2b.md).
+
+**Why the LLMs fail (exploratory, post hoc).** Told the base rate, the analysts mostly repeat it; without it, one answer (5%) covers 57–75% of loans; committee gains come from averaging personas, not debate; on healthy-looking loans they give one answer and ignore the coupon and lender disagreement. [`results/exploratory/`](../results/exploratory/).
+
+**What did not work.**
+- **Shadow NAV** (pre-registered): loan-level forecasts did not become fund-level markdown forecasts (top-5% dollar capture +0.013 [−0.006, +0.026]; fund-level Spearman 0.135 [−0.07, +0.34]). [`shadow/results.md`](../shadow/results.md).
+- **Lender and manager marking style:** fund-level persistence fails once same-manager peers are excluded (0.35 [−0.00, 0.64]); manager level passes narrowly (0.52 [0.01, 0.86]) but fails on disjoint borrowers (R1: −0.17 [−0.68, 0.49]). Not established.
+- The state-space "borrower world model" ranked significantly worse than boosting in every test.
+- An earlier 60-case pilot with a 7B model showed the same LLM pattern: [`results/pilot_llm/`](../results/pilot_llm/).
+
+All results are reported as they came out.
+
+## Limitations
+- Labels are built from public filings. The non-accrual flag is recovered from footnotes, whose tagging changed in 2026. The deep-markdown label is built from marks, and so are the features.
+- The LLM tests use two open models (gpt-oss-120b, gpt-oss-20b) and one 7B pilot model, zero-shot. They make no claim about frontier models or about LLMs given labelled examples.
+- The 2026 holdout was analysed in several successive runs, so it is not a single untouched test.
+- The manager map is built from fund names and may still miss affiliations. Lender deviations are relative statistics from public filings, not evidence about any lender's valuation practices or intent.
+- Nothing here is investment advice.
+
