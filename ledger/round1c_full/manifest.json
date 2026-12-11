@@ -1,0 +1,23 @@
+{
+ "round": "1c",
+ "sealed_utc": "2026-12-11T22:26:59Z",
+ "as_of_quarter": "2026Q3",
+ "predicts": "mark change from 2026Q3 to the next quarter",
+ "rows": 24326,
+ "bdcs": 146,
+ "plaintext_sha256": "de3d31e7c762898889270629a1badb0237b5eb3899d87ad1e4e5cd4a42e6c93a",
+ "encrypted_file": "forecasts.enc.json",
+ "encrypted_sha256": "0d25f2fe8fe252c8961f55b6b0261de08b76781bc6d14c1d95b769297b8be02b",
+ "bdcs_per_quarter_last4": {
+  "2025Q4": 173,
+  "2026Q1": 174,
+  "2026Q2": 175,
+  "2026Q3": 171
+ },
+ "code_sha256": {
+  "ledger/round1c/forecast.py": "78b8b0406dcb44b8a783b1e16da348db5dde20c90fe64370a78917acc33a4a47",
+  "ledger/prereg_round1c.md": "f5559989e3eddcb1ba876a881f29c4042469341f4268932ad2f78bba533c82b0",
+  "ledger/round1c/public_key.pem": "164af3d3e4649f19e1e69bd17395686e485c8da5fe6286181293049b3f5c299a",
+  "src/bdc_audit.py": "dad51a31db55772f19a49447a3f6f9a1a254af45a695b73c8edbe741bdba9da3"
+ }
+}
