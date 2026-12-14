@@ -54,7 +54,7 @@ H1: boosting AUC minus LLM AUC (positive favours boosting). H2: LLM Brier minus 
 | 2026-11-27 | Ledger round 1: 2026Q4 deep markdowns, all models, 1,082 borrowers | 2026Q4 filings (early 2027) |
 | 2026-11-29 | F1, F2: manager position and slowness on new episodes | 2026Q4 filings onward |
 | 2026-12-07 | Round 1c: mark-change forecasts, tests C1–C3 (encrypted) | 2026Q4 filings |
-| automatic | Round 1c-full: same, all BDCs, once 2026Q3 data is complete | 2026Q4 filings |
+| 2026-12-11 | Round 1c-full: same, 24,326 holdings at 146 BDCs (encrypted) | 2026Q4 filings |
 | 2026-12-07 | Step 2b: committees on all 400 cases | running |
 
 Run `python verify.py` to check every hash and timestamp behind this table.

@@ -73,26 +73,33 @@ def main():
     if a.round1:
         report(sha(a.round1) == man['sha256'], 'revealed predictions match the sealed hash')
 
-    print('\nRound 1c (sealed 2026-12-07, encrypted)')
-    d = os.path.join(ROOT, 'ledger/round1c')
+    for label, sub, otsname in [('Round 1c (sealed 2026-12-07, encrypted)', 'round1c', 'ledger_round1c.csv.ots'),
+                                ('Round 1c-full (sealed 2026-12-11, encrypted)', 'round1c_full', 'ledger_round1c_full.csv.ots')]:
+        check_1c(label, os.path.join(ROOT, 'ledger', sub), otsname, a.round1c_key)
+
+    print('\nAll checks passed.' if ok_all else '\nSome checks FAILED.')
+    sys.exit(0 if ok_all else 1)
+
+
+def check_1c(label, d, otsname, keyfile):
+    if not os.path.exists(os.path.join(d, 'manifest.json')):
+        return
+    print('\n' + label)
     m = json.load(open(os.path.join(d, 'manifest.json')))
     report(sha(os.path.join(d, m['encrypted_file'])) == m['encrypted_sha256'], 'ciphertext matches the manifest', m['encrypted_sha256'][:12] + '…')
-    p = os.path.join(d, 'ledger_round1c.csv.ots')
+    p = os.path.join(d, otsname)
     if os.path.exists(p):
         digest, status = ots_digest(p)
         report(digest == m['plaintext_sha256'], 'timestamp proof commits to the plaintext hash', f"{m['plaintext_sha256'][:12]}…, {status}")
-    if a.round1c_key:
+    if keyfile:
         from cryptography.hazmat.primitives import hashes, serialization
         from cryptography.hazmat.primitives.asymmetric import padding
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
         e = json.load(open(os.path.join(d, m['encrypted_file']))); b = base64.b64decode
-        k = serialization.load_pem_private_key(open(a.round1c_key, 'rb').read(), None)
+        k = serialization.load_pem_private_key(open(keyfile, 'rb').read(), None)
         key = k.decrypt(b(e['wrapped_key']), padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))
         plain = AESGCM(key).decrypt(b(e['nonce']), b(e['ciphertext']), None)
         report(hashlib.sha256(plain).hexdigest() == m['plaintext_sha256'], 'decrypted forecasts match the sealed hash')
-
-    print('\nAll checks passed.' if ok_all else '\nSome checks FAILED.')
-    sys.exit(0 if ok_all else 1)
 
 
 if __name__ == '__main__':
