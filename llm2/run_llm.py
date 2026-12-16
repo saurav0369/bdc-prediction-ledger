@@ -7,7 +7,7 @@ Work is done in the fixed priority order of llm2/PREREGISTRATION.md and resumes 
 stopped. Outputs: llm2/out/<model>/<setup>.jsonl, one record per case, with the raw answer.
 A failed or unparseable answer is recorded as a failure, never replaced.
 """
-import argparse, json, os, subprocess, sys, time
+import argparse, json, os, re, subprocess, sys, time
 from collections import deque
 import requests
 
@@ -20,6 +20,17 @@ SETUPS = ['single_br', 'single', 'committee_br']   # fixed priority order
 COMMITTEE_ALL = True   # step 2b (llm2/PREREGISTRATION_2b.md): committee on all 400 cases, not only the 120-case subset
 URL = 'https://api.groq.com/openai/v1/chat/completions'
 TPM_SAFE = 7000
+
+
+DEADLINE = float('inf')
+
+
+def _retry_seconds(msg):
+    m = re.search(r'try again in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?', msg)
+    if not m or not any(m.groups()):
+        return None
+    h, mi, se = (float(x) if x else 0.0 for x in m.groups())
+    return h * 3600 + mi * 60 + se
 
 
 class DailyLimit(Exception):
@@ -61,6 +72,11 @@ class Groq:
             msg = r.text[:400]
             if r.status_code == 429:
                 if 'per day' in msg or '(TPD)' in msg or '(RPD)' in msg:
+                    # Wait for the rolling daily quota to free up instead of dropping a half-finished case,
+                    # as long as the wait fits in this job's time budget. Pacing only; the calls are unchanged.
+                    w = _retry_seconds(msg)
+                    if w is not None and time.time() + w + 30 < DEADLINE:
+                        print(f'daily quota: waiting {w:.0f} s', flush=True); time.sleep(w + 5); continue
                     raise DailyLimit(msg)
                 wait = float(r.headers.get('retry-after', 10)); print('429, waiting', wait, msg[:120], flush=True)
                 time.sleep(min(wait + 1, 120)); continue
@@ -122,7 +138,8 @@ def main():
     import csv
     sub = {r['case_id'] for r in csv.DictReader(open(os.path.join(ROOT, 'llm2', 'labels.csv'))) if r['committee_subset'] == 'True'}
     odir = os.path.join(ROOT, 'llm2', 'out', a.model.replace('/', '__')); os.makedirs(odir, exist_ok=True)
-    t_end = time.time() + a.minutes * 60; n_new = 0
+    global DEADLINE
+    t_end = time.time() + a.minutes * 60; n_new = 0; DEADLINE = t_end
     try:
         for setup in SETUPS:
             path = os.path.join(odir, f'{setup}.jsonl')
