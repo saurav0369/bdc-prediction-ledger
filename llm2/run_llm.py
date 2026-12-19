@@ -106,18 +106,43 @@ def run_case(client, setup, case):
     return {'final': ans_dict(chair), 'r1': {n: ans_dict(a) for n, a in r1.items()}, 'r2': {n: ans_dict(a) for n, a in r2.items()}}
 
 
+def _union_outputs(saved):
+    """After resetting to the remote branch, add back any of our output lines whose case is missing there."""
+    for path, lines in saved.items():
+        have = set()
+        if os.path.exists(path):
+            have = {json.loads(l)['case_id'] for l in open(path) if l.strip()}
+        add = [l for l in lines if l.strip() and json.loads(l)['case_id'] not in have]
+        if add:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'a') as f:
+                f.writelines(add)
+
+
 def git_commit(msg):
     if os.environ.get('COMMIT') != '1':
         return
-    subprocess.run(['git', 'add', 'llm2/out'], cwd=ROOT)
-    if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT).returncode == 0:
-        return
-    subprocess.run(['git', 'commit', '-qm', msg], cwd=ROOT)
-    for _ in range(5):
-        subprocess.run(['git', 'pull', '-q', '--rebase'], cwd=ROOT)
+    out = os.path.join(ROOT, 'llm2', 'out')
+    for _ in range(6):
+        subprocess.run(['git', 'add', 'llm2/out'], cwd=ROOT)
+        if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT).returncode != 0:
+            subprocess.run(['git', 'commit', '-qm', msg], cwd=ROOT)
+        if subprocess.run(['git', 'pull', '-q', '--rebase'], cwd=ROOT).returncode != 0:
+            # Conflicting appends: keep every case from both sides instead of losing ours.
+            subprocess.run(['git', 'rebase', '--abort'], cwd=ROOT)
+            saved = {}
+            for dp, _, fs in os.walk(out):
+                for fn in fs:
+                    if fn.endswith('.jsonl'):
+                        p = os.path.join(dp, fn); saved[p] = open(p).readlines()
+            subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=ROOT)
+            subprocess.run(['git', 'reset', '-q', '--hard', 'origin/main'], cwd=ROOT)
+            _union_outputs(saved)
+            continue
         if subprocess.run(['git', 'push', '-q'], cwd=ROOT).returncode == 0:
             return
         time.sleep(5)
+    print('could not push outputs after several tries', flush=True)
 
 
 def main():

@@ -63,4 +63,5 @@ jobs:
         env: {GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", COMMIT: "1"}
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull -q --rebase   # start from the latest outputs, not the commit the run was queued on
           python llm2/run_llm.py --model "${{ matrix.model }}" --minutes 320
