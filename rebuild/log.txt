@@ -1,0 +1,9 @@
+zips 24 ['2026_07_bdc.zip', '2026_08_bdc.zip', '2026_09_bdc.zip', '2026_10_bdc.zip', '2026_11_bdc.zip']
+all files exit 0 [  0.0 min] panel loaded | [  0.1 min] holdings 271,808; as-of quarter 2026Q3; BDCs per quarter (last 4): {'2025Q4': 173, '2026Q1': 174, '2026Q2': 175, '2026Q3': 171} | [  0.1 min] backtest scored | [  0.2 min] sealed 24,326 forecasts for 2026Q3; plaintext sha256 de3d31e7c762898889270629a1badb0237b5eb3899d87ad1e4e5cd4a42e6c93a |  
+all files sha de3d31e7c762898889270629a1badb0237b5eb3899d87ad1e4e5cd4a42e6c93a rows 24326 MATCHES full
+leaving out 2026_11_bdc.zip
+minus 1 exit 0 [  0.0 min] panel loaded | [  0.1 min] holdings 248,393; as-of quarter 2026Q3; BDCs per quarter (last 4): {'2025Q4': 173, '2026Q1': 174, '2026Q2': 175, '2026Q3': 4} | [  0.1 min] backtest scored | [  0.2 min] sealed 911 forecasts for 2026Q3; plaintext sha256 43b4a3727831a257f1f38d859db0fba8787a070c91a2d2c4ee1c6b815ab89d41 |  
+minus 1 sha 43b4a3727831a257f1f38d859db0fba8787a070c91a2d2c4ee1c6b815ab89d41 rows 911 MATCHES first
+leaving out 2026_10_bdc.zip
+minus 2 exit 0 [  0.0 min] panel loaded | [  0.1 min] holdings 247,482; as-of quarter 2026Q2; BDCs per quarter (last 4): {'2025Q3': 167, '2025Q4': 173, '2026Q1': 174, '2026Q2': 175} | [  0.1 min] backtest scored | [  0.2 min] sealed 24,018 forecasts for 2026Q2; plaintext sha256 6a4439f61f399e232d03841d3fed84a7018e8ad7a0832b5b85fb0879b46d1f0e |  
+minus 2 sha 6a4439f61f399e232d03841d3fed84a7018e8ad7a0832b5b85fb0879b46d1f0e rows 24018 no match
