@@ -8,12 +8,12 @@ U.S. business development companies (BDCs) publish a fair value for every privat
 
 ## Findings
 
-- **A data model beats LLM analysts.** Gradient boosting ranks next-quarter deep markdowns at AUC 0.91. Single LLM analysts (gpt-oss-120b and gpt-oss-20b) reach 0.64–0.81, no better than simply ranking loans by their current mark. Three-persona committees do better (0.82–0.86) but still rank significantly below boosting.
+- **A data model beats LLM analysts.** Gradient boosting ranks next-quarter deep markdowns at AUC 0.91 on the first held-out quarters, and at 0.90 in a pre-registered repeat on the next one. Single LLM analysts (gpt-oss-120b and gpt-oss-20b) reach 0.64–0.81, no better than simply ranking loans by their current mark. Three-persona committees do better (0.82–0.86) but still rank significantly below boosting.
 - **The LLMs are weakest where it matters.** On loans still marked at 90% or more, single analysts are near chance and committees reach about 0.65; boosting scores 0.78.
 - **Why, in short:** told the base rate, the LLMs mostly repeat it; three-persona committees help only by averaging, not by debate; and the LLMs ignore the coupon and lender disagreement. These analyses are exploratory.
 - **Not everything worked.** Turning loan forecasts into fund-level markdown forecasts failed, and lender marking styles are not established. Both are reported.
 
-Every test had its pass bar written down before it ran. All 32 verdicts so far, failures and one erratum included, are on the [scoreboard](docs/SCOREBOARD.md).
+Every test had its pass bar written down before it ran. All 35 verdicts so far, failures and one erratum included, are on the [scoreboard](docs/SCOREBOARD.md).
 
 ## Check the sealed forecasts yourself
 

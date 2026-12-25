@@ -2,7 +2,7 @@
 
 Each row is a test whose pass bar was written down before the run: in the notebook (early holdout runs) or as a pre-registration committed to this repository. Failures and corrections stay on the board. Intervals are 95%, from bootstraps that resample borrowers unless noted.
 
-**So far:** 32 verdicts, failures included, two of them corrected by an erratum. Four more tests are sealed.
+**So far:** 35 verdicts, failures included, two of them corrected by an erratum. Five more tests are sealed.
 
 ## Data model on the 2026 holdout
 
@@ -14,6 +14,16 @@ Each row is a test whose pass bar was written down before the run: in the notebo
 | 2026-11-28 | Boosting, equity only | same | 0.865 [0.821, 0.903] | Pass |
 | 2026-11-29 | Boosting beats ranking by current mark | gain ≥ 0.02, interval above 0 | +0.062 [+0.025, +0.106] | Pass |
 | 2026-11-29 | Boosting beats ranking by lowest lender's mark | interval above 0 | +0.060 [+0.023, +0.102] | Pass |
+
+## Second-quarter holdout ([`ledger/prereg_round2.md`](../ledger/prereg_round2.md), Part A)
+
+The same trained model on the next quarter: 2026Q2 borrowers, 2026Q3 outcomes (10,595 borrower-quarters, 93 events). Many of these borrowers were also in the first holdout; their outcomes here had not been scored before.
+
+| Date (UTC) | Test | Bar | Result | Verdict |
+|---|---|---|---|---|
+| 2026-12-25 | T1: boosting, debt only | AUC ≥ 0.75 and Brier ≤ base rate | 0.902 [0.866, 0.935] | Pass |
+| 2026-12-25 | T2: boosting beats ranking by current mark | gain ≥ 0.02, interval above 0 | +0.051 [+0.012, +0.092] | Pass |
+| 2026-12-25 | T3: boosting on loans still marked ≥ 90% (30 events) | interval above 0.50 | 0.783 [0.687, 0.870] | Pass |
 
 ## Lender and manager marking
 
@@ -66,5 +76,6 @@ This extension was decided after the 120-case committee result above and pre-reg
 | 2026-11-29 | F1, F2: manager position and slowness on new episodes | 2026Q4 filings onward |
 | 2026-12-07 | Round 1c: mark-change forecasts, tests C1–C3 (encrypted) | 2026Q4 filings |
 | 2026-12-11 | Round 1c-full: same, 24,326 holdings at 146 BDCs (encrypted) | 2026Q4 filings |
+| 2026-12-25 | Round 2: 2026Q4 deep markdowns, headline model, 15,689 borrowers, tests T1–T3 (encrypted) | 2026Q4 filings |
 
 Run `python verify.py` to check every hash and timestamp behind this table.
