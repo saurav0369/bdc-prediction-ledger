@@ -1,0 +1,401 @@
+case_id,name,company,quarter,y_old,y_new,agree
+c000,tswt,tswt,2026Q1,0,0.0,True
+c001,plastipak packaging first lien senior secured term loan,plastipak,2026Q1,0,0.0,True
+c002,quva pharma,quva,2026Q1,0,0.0,True
+c003,personal care products advantice health jazz ah,advantice jazz,2026Q1,0,0.0,True
+c004,plasma 4 non affiliated issuer,plasma,2026Q1,0,0.0,True
+c005,midwest vision member,midwest,2026Q1,1,1.0,True
+c006,sapphire oy one stop 1 non affiliated issuer,sapphire oy,2026Q1,0,0.0,True
+c007,non controlled non affiliated investments media advertising,media advertising,2026Q1,0,0.0,True
+c008,matrix42 gmbh one stop 1,matrix42 gmbh one stop 1,2026Q1,0,0.0,True
+c009,apisecai,apisecai,2026Q1,0,0.0,True
+c010,investments united states debt investments health care equipment and services avalign technologies,avalign,2026Q1,1,1.0,True
+c011,low voltage first lien 1,low voltage,2026Q1,0,0.0,True
+c012,diversified consumer services clarus commerce marlin dtc ls 2,clarus commerce,2026Q1,0,0.0,True
+c013,osaic non affiliated issuer,osaic,2026Q1,0,0.0,True
+c014,central,central,2026Q1,1,1.0,True
+c015,manna pro products,manna pro,2026Q1,1,0.0,False
+c016,galaxy universal consumer durables apparel 2,galaxy apparel,2026Q1,0,0.0,True
+c017,suited connector member,suited connector,2026Q1,0,0.0,True
+c018,spark one stop 3,spark,2026Q1,0,0.0,True
+c019,pathway vet alliance and jedi second lien senior secured loan,pathway vet,2026Q2,0,0.0,True
+c020,bonterra first lien 1,bonterra,2026Q1,0,0.0,True
+c021,elmwood clo xii,elmwood xii,2026Q1,0,,False
+c022,jpmmt 2024 vis2 b2,jpmmt,2026Q1,0,0.0,True
+c023,investments united states debt investments diversified financials miracle mile,miracle mile,2026Q1,0,0.0,True
+c024,first lien secured debt issuer name best practice associates,best practice,2026Q1,0,0.0,True
+c025,us corporate debt 1st lien senior secured debt priority ondemand 2,priority ondemand,2026Q1,0,0.0,True
+c026,romaine empire,romaine empire,2026Q1,1,1.0,True
+c027,crafty apes,crafty apes,2026Q1,1,1.0,True
+c028,xeinadin first lien senior secured term loan 1,xeinadin,2026Q1,0,0.0,True
+c029,snif snax,snif snax,2026Q1,0,0.0,True
+c030,investment non affiliated issuer first lien debt bitnova s p a,bitnova,2026Q1,0,0.0,True
+c031,us corporate debt 1st lien senior secured debt foundation risk partners,foundation risk,2026Q1,0,0.0,True
+c032,north haven spartan us first lien debt,haven spartan,2026Q1,0,0.0,True
+c033,my,my,2026Q1,0,0.0,True
+c034,non controlled non affiliated investments debt investments high tech industries finthrive software,finthrive,2026Q1,1,1.0,True
+c035,rep seko merger sub first lien senior secured term loan 1,rep seko,2026Q1,1,1.0,True
+c036,u s telepacific member,telepacific,2026Q1,1,1.0,True
+c037,resideo funding,resideo,2026Q1,0,0.0,True
+c038,investments non controlled non affiliated debt investments industry health care technology mountain,industry health,2026Q1,0,0.0,True
+c039,mwec management,mwec,2026Q1,0,0.0,True
+c040,insightsoftware com software services 4,insightsoftware,2026Q1,0,0.0,True
+c041,investments non controlled non affiliate first lien debt electronic components eds,eds,2026Q1,0,0.0,True
+c042,atx networks capital goods 2,atx,2026Q1,1,1.0,True
+c043,aac new first lien,aac,2026Q1,1,1.0,True
+c044,matrix42 gmbh one stop 6 non affiliated issuer,matrix42 gmbh one stop 6 non affiliated issuer,2026Q1,0,0.0,True
+c045,loparex b v 1 first lien senior secured loan non affiliated,loparex,2026Q1,1,1.0,True
+c046,prototek senior secured loans,prototek,2026Q1,0,0.0,True
+c047,portfolio debt investments software rocket software,rocket,2026Q1,0,0.0,True
+c048,inovalon,inovalon,2026Q1,0,0.0,True
+c049,berner food beverage,berner,2026Q1,0,0.0,True
+c050,advanced lighting,lighting,2026Q1,0,0.0,True
+c051,vt,vt,2026Q1,0,0.0,True
+c052,ukg,ukg,2026Q1,0,0.0,True
+c053,charps,charps,2026Q1,0,0.0,True
+c054,financial services strongpoint howardsimon investment type first lien secured debt,strongpoint howardsimon,2026Q1,0,0.0,True
+c055,us corporate debt 1st lien senior secured debt bridgepointe technologies,bridgepointe,2026Q1,0,0.0,True
+c056,lasership,lasership,2026Q1,1,,False
+c057,brandner design,brandner design,2026Q1,1,1.0,True
+c058,heritage grocers,heritage grocers,2026Q1,1,1.0,True
+c059,kaseya and knockout i member,knockout,2026Q1,1,1.0,True
+c060,psb,psb,2026Q1,1,1.0,True
+c061,trans union,trans union,2026Q1,0,0.0,True
+c062,amerivet partners management,amerivet,2026Q2,1,0.0,False
+c063,jitterbit,jitterbit,2026Q1,0,0.0,True
+c064,bandas law firm,bandas law,2026Q1,0,0.0,True
+c065,superior insurance partners first lien senior secured delayed draw term loan 1,superior,2026Q1,0,0.0,True
+c066,ceati international term loan one,ceati,2026Q1,0,0.0,True
+c067,atlas cc 4 non affiliated issuer,cc,2026Q1,1,1.0,True
+c068,nextgen healthcare,nextgen,2026Q1,0,0.0,True
+c069,aptean,aptean,2026Q2,0,0.0,True
+c070,automotive keys,keys,2026Q2,1,,False
+c071,gmes first lien senior secured term loan,gmes,2026Q1,0,0.0,True
+c072,nvestment debt investments,nvestment,2026Q1,1,1.0,True
+c073,dt1,dt1,2026Q1,1,0.0,False
+c074,element 78 partners,element,2026Q1,0,0.0,True
+c075,cornerstone ondemand,cornerstone ondemand,2026Q1,1,1.0,True
+c076,galway borrower first lien 2 non affiliated issuer,galway,2026Q1,0,0.0,True
+c077,hydromax usa,hydromax,2026Q1,0,0.0,True
+c078,geo building products first lien term loan 2,geo,2026Q1,0,0.0,True
+c079,hufriedy first lien senior secured loan 1,hufriedy,2026Q2,0,0.0,True
+c080,astro first lien senior secured term loan,astro,2026Q1,0,0.0,True
+c081,non controlled non affiliate investments transportation cargo icat logistics,icat,2026Q1,1,0.0,False
+c082,loparex b v 1 second lien senior secured loan non affiliated,loparex,2026Q1,1,1.0,True
+c083,bstn 2025 hub e,bstn hub,2026Q1,0,0.0,True
+c084,netwrix one stop 3,netwrix,2026Q1,0,,False
+c085,severin 1 non affiliated issuer,severin,2026Q1,0,0.0,True
+c086,senior secured loans first lien bank debt senior secured loans bayside,bayside,2026Q1,0,0.0,True
+c087,maple raptor,maple raptor,2026Q1,0,0.0,True
+c088,arden insurance services,arden,2026Q1,0,0.0,True
+c089,nh keystone member,nh keystone,2026Q1,0,0.0,True
+c090,leisure products lime neutron,lime neutron,2026Q1,0,0.0,True
+c091,accelevation 1 senior secured loans,accelevation,2026Q1,0,0.0,True
+c092,loparex b v first lien senior secured loan 2 non affiliated,loparex,2026Q1,1,1.0,True
+c093,avalign,avalign,2026Q1,1,1.0,True
+c094,portfolio debt securities united states transportation technology eh leasing,eh leasing,2026Q1,0,0.0,True
+c095,investments non controlled non affiliated debt investments distributors abb concise optical,abb concise,2026Q1,0,0.0,True
+c096,lattice revolver,lattice,2026Q1,0,0.0,True
+c097,investment non affiliated issuer first lien debt flexera software software 2,flexera software,2026Q1,0,0.0,True
+c098,tcp sunbelt,tcp sunbelt,2026Q1,0,0.0,True
+c099,lightning ii member,lightning ii,2026Q1,0,0.0,True
+c100,navex global one stop 1 non affiliated issuer,navex,2026Q1,0,0.0,True
+c101,new era technology member,era,2026Q1,1,1.0,True
+c102,wizard one stop 3,wizard,2026Q1,0,0.0,True
+c103,low voltage first lien debt,low voltage,2026Q1,0,0.0,True
+c104,amerilife,amerilife,2026Q1,0,0.0,True
+c105,software access armstrong investment type first lien secured debt,armstrong,2026Q1,0,0.0,True
+c106,securonix,securonix,2026Q1,1,0.0,False
+c107,cloud software,cloud software,2026Q1,0,0.0,True
+c108,investment non affiliated issuer structured credit investment golub capital partners clo 43b structured credit,golub,2026Q1,0,,False
+c109,spark senior secured 6 non affiliated issuer,spark,2026Q1,0,0.0,True
+c110,investments non controlled non affiliated debt investments insurance services hub international investment first lien debt reference rate and spread s 2 25 interest rate 5 92 maturity date 06 20 2030,hub,2026Q1,0,0.0,True
+c111,transportation cargo a r logistics,transportation cargo,2026Q1,1,1.0,True
+c112,allstar member,allstar,2026Q1,0,0.0,True
+c113,dt1 2 member,dt1 2 member,2026Q1,1,,False
+c114,reef lifestyle,reef lifestyle,2026Q2,0,0.0,True
+c115,investments united states debt investments software services saturn borrower investment type unitranche first lien term loan interest term s 600,software services,2026Q1,0,0.0,True
+c116,commercial services supplies galaxy service partners gsp investment type first lien secured debt,galaxy gsp,2026Q1,0,0.0,True
+c117,kaseya second lien senior secured loan non affiliated issuer,kaseya,2026Q1,1,1.0,True
+c118,vitable,vitable,2026Q1,0,0.0,True
+c119,premise health one stop 5,premise,2026Q1,0,0.0,True
+c120,us corporate debt 1st lien senior secured debt sca,sca,2026Q1,1,1.0,True
+c121,fingerpaint marketing member,fingerpaint,2026Q1,0,0.0,True
+c122,saber and mshc,saber mshc,2026Q1,0,0.0,True
+c123,unchained labs,unchained,2026Q1,0,0.0,True
+c124,duraserv first lien senior secured revolving loan,duraserv,2026Q2,0,0.0,True
+c125,lrn,lrn,2026Q1,0,0.0,True
+c126,dye durham,dye durham,2026Q2,1,1.0,True
+c127,compass restoration intermediary,compass restoration,2026Q1,0,0.0,True
+c128,immec,immec,2026Q1,0,0.0,True
+c129,houston plating and coatings,houston plating,2026Q1,0,0.0,True
+c130,professional services waystone sigma irish acquico investment type first lien secured debt delayed draw interest rate e 525,waystone sigma,2026Q1,0,0.0,True
+c131,pdq com first lien 3 non affiliated issuer,pdq,2026Q1,0,0.0,True
+c132,non controlled non affiliated investments services business monarch collective,monarch collective,2026Q1,1,0.0,False
+c133,safety borrower first lien 2 non affiliated issuer,safety,2026Q1,0,0.0,True
+c134,inflexion bfvi financing 2 non affiliated issuer,inflexion bfvi,2026Q1,0,0.0,True
+c135,axiomatic,axiomatic,2026Q2,0,0.0,True
+c136,lashco member,lashco,2026Q1,0,0.0,True
+c137,mercury globe,mercury globe,2026Q1,0,0.0,True
+c138,jon first lien senior secured term loan,jon,2026Q1,0,0.0,True
+c139,debt securities,debt securities,2026Q1,1,0.0,False
+c140,physician partners,physician,2026Q1,0,0.0,True
+c141,oxford global resources commercial professional services 1,oxford,2026Q1,0,0.0,True
+c142,investments in affiliate portfolio companies collateralized loan obligations jmp credit advisors clo v clo fund securities maturity 07 17 30,jmp,2026Q1,1,,False
+c143,ra outdoors secured debt 3,ra outdoors,2026Q1,0,0.0,True
+c144,creoate senior secured 17,creoate,2026Q1,0,0.0,True
+c145,spirit rr,spirit,2026Q2,0,0.0,True
+c146,non controlled non affiliated investments aerospace defense gsp,gsp,2026Q1,0,0.0,True
+c147,cmi,cmi,2026Q1,0,0.0,True
+c148,ghx ultimate one stop 1,ghx,2026Q1,0,0.0,True
+c149,barefoot mosquito and pest control,barefoot mosquito,2026Q1,0,0.0,True
+c150,circustrix member,circustrix,2026Q1,0,0.0,True
+c151,bobtail acquisitionco,bobtail,2026Q2,0,0.0,True
+c152,financial services pib paisley investment type first lien secured debt,pib paisley,2026Q1,0,0.0,True
+c153,non controlled non affiliated investments high tech industries new gen first lien senior secured loan euribor spread 3 00,gen,2026Q1,0,0.0,True
+c154,acentra,acentra,2026Q1,0,0.0,True
+c155,investments united states debt investments financial services cary street partners investment type senior secured first lien delayed draw term loan interest term s 475,cary,2026Q1,0,0.0,True
+c156,net documents software services 2,documents,2026Q1,0,0.0,True
+c157,caerus 3 s a r l one stop,caerus,2026Q1,0,0.0,True
+c158,plaskolite ppc ii and plaskolite ppc blocker first lien senior secured revolving loan,plaskolite plaskolite,2026Q2,0,0.0,True
+c159,wasteology transporation,wasteology transporation,2026Q1,0,0.0,True
+c160,beacon dc,dc,2026Q1,0,0.0,True
+c161,monica,monica,2026Q2,0,0.0,True
+c162,investments non controlled non affiliated debt investments financial services applitools,applitools,2026Q1,1,0.0,False
+c163,non controlled non affiliated investments fire insurance acrisure,acrisure,2026Q1,0,0.0,True
+c164,hightower,hightower,2026Q1,0,0.0,True
+c165,investments non controlled non affiliated first lien debt automobiles automobile parts central,central,2026Q1,1,1.0,True
+c166,blackbird,blackbird,2026Q1,0,0.0,True
+c167,viper first lien 2,viper,2026Q1,0,0.0,True
+c168,sweeping of america commercial professional services 5,sweeping,2026Q1,1,1.0,True
+c169,midwest vision partners management l l c member,midwest,2026Q1,1,1.0,True
+c170,icon luxembourg sarl first lien debt 1,icon,2026Q1,0,0.0,True
+c171,ribbon communications operating,ribbon,2026Q1,0,0.0,True
+c172,diligent,diligent,2026Q1,0,0.0,True
+c173,cordatus clo plc,cordatus,2026Q1,0,,False
+c174,lincoln acq,lincoln acq,2026Q1,0,0.0,True
+c175,crowded technologies,crowded,2026Q1,0,0.0,True
+c176,veriforce software services 2,veriforce,2026Q1,0,0.0,True
+c177,kaseya interest,kaseya,2026Q1,1,1.0,True
+c178,sunstates security,sunstates,2026Q1,0,0.0,True
+c179,us corporate debt 1st lien senior secured debt firstdigital communications,firstdigital,2026Q1,0,0.0,True
+c180,teaching,teaching,2026Q1,0,0.0,True
+c181,portfolio debt investments structured subordinated note hlm 12a 18 sub investment collateralized loan obligation maturity date 7 18 2031,hlm,2026Q1,1,,False
+c182,wholesale chex finer foods,chex finer,2026Q1,0,0.0,True
+c183,investment non affiliated issuer first lien debt heartland home services,heartland home,2026Q1,0,0.0,True
+c184,go daddy operating,go daddy,2026Q2,0,0.0,True
+c185,tyler distribution centers first lien senior secured loan 2,tyler,2026Q1,0,0.0,True
+c186,investment non affiliated issuer first lien debt us infra svcs,infra svcs,2026Q1,1,1.0,True
+c187,non controlled non affiliate investments construction building ags american glass services,glass,2026Q1,0,0.0,True
+c188,investments non controlled non affiliated first lien debt interactive media services questex,questex,2026Q1,0,0.0,True
+c189,investments non controlled non affiliated debt investments software netwrix and concept searching,concept searching,2026Q1,0,0.0,True
+c190,kwor i,kwor,2026Q1,1,0.0,False
+c191,s s non affiliated issuer,s s non affiliated issuer,2026Q1,0,0.0,True
+c192,west star aviation capital goods 1,west star,2026Q1,0,0.0,True
+c193,hertz,hertz,2026Q2,1,1.0,True
+c194,aac new member,aac,2026Q1,1,1.0,True
+c195,emrld borrower,emrld,2026Q2,0,0.0,True
+c196,365rm,365rm,2026Q2,0,0.0,True
+c197,neptune platform,neptune platform,2026Q1,0,0.0,True
+c198,quantcast senior secured,quantcast,2026Q1,0,0.0,True
+c199,spotless brands consumer services 2,spotless,2026Q1,0,0.0,True
+c200,pursuit,pursuit,2026Q1,0,0.0,True
+c201,investments non controlled non affiliated second lien debt diversified consumer services legacy service partners,diversified consumer,2026Q1,0,0.0,True
+c202,sport maska first lien senior secured revolving loan 1,sport maska,2026Q2,0,0.0,True
+c203,zerocater,zerocater,2026Q1,0,0.0,True
+c204,silver falls mso,silver falls,2026Q1,0,0.0,True
+c205,pai member,pai,2026Q1,0,0.0,True
+c206,banks singular bank pluto investment type first lien secured debt,banks singular,2026Q1,0,0.0,True
+c207,investments non controlled non affiliated first lien debt infrastructure software devops perforce software,devops perforce,2026Q1,1,1.0,True
+c208,paris us,paris,2026Q1,0,0.0,True
+c209,machinery bw colson bw colson first lien secured debt,colson colson,2026Q1,0,0.0,True
+c210,non controlled non affiliated investments transportation cargo a r logistics,transportation cargo,2026Q1,1,1.0,True
+c211,finthrive software first lien term loan,finthrive,2026Q1,1,1.0,True
+c212,triple jjj lube,triple jjj,2026Q2,0,0.0,True
+c213,kaseya,kaseya,2026Q1,1,1.0,True
+c214,bayshore 2,bayshore,2026Q1,0,0.0,True
+c215,non controlled non affiliated investments debt investments high tech industries cornerstone ondemand,cornerstone ondemand,2026Q1,0,0.0,True
+c216,us corporate debt 1st lien senior secured debt securonix,securonix,2026Q1,1,0.0,False
+c217,ceres groupe sas ceres pikco one stop 2 non affiliated issuer,ceres groupe,2026Q1,0,0.0,True
+c218,mauser packaging solutions first lien senior secured term loan,mauser,2026Q1,0,0.0,True
+c219,nmn iii and nmn member,nmn nmn,2026Q2,0,0.0,True
+c220,edition,edition,2026Q1,0,0.0,True
+c221,investments non controlled non affiliated debt investments diversified consumer services lhs borrower,lhs,2026Q1,0,0.0,True
+c222,investments united states debt investments health care equipment services plasma,plasma,2026Q1,1,,False
+c223,debt securities consumer durables apparel,apparel,2026Q1,1,1.0,True
+c224,portfolio debt investments healthcare providers and services national mentor,mentor,2026Q1,0,0.0,True
+c225,rtp,rtp,2026Q1,1,0.0,False
+c226,investments non controlled non affiliated debt investments ground transportation eshipping,eshipping,2026Q1,0,0.0,True
+c227,gilead sciences,gilead,2026Q1,0,0.0,True
+c228,portfolio debt investments software help systems,help,2026Q1,1,1.0,True
+c229,continental,continental,2026Q2,1,0.0,False
+c230,precision point metrics,metrics,2026Q1,0,0.0,True
+c231,best version media,best version,2026Q1,0,0.0,True
+c232,senior secured loans first lien bank debt senior secured loans insight capital solutions,insight,2026Q1,0,0.0,True
+c233,investments debt investments united states landscape workshop industry commercial and professional services investment type unitranche first lien delayed draw term loan interest term s 500,landscape workshop,2026Q1,0,0.0,True
+c234,varicent software 1,varicent,2026Q1,0,0.0,True
+c235,thor industries,thor,2026Q1,0,0.0,True
+c236,meta member,meta,2026Q1,0,0.0,True
+c237,talent systems,talent,2026Q1,0,0.0,True
+c238,smartronix,smartronix,2026Q1,1,0.0,False
+c239,investment non affiliated issuer first lien debt generator us,generator,2026Q1,0,0.0,True
+c240,amberfield one stop 3 non affiliated issuer,amberfield,2026Q1,0,0.0,True
+c241,sq abs issuer,sq abs,2026Q1,0,0.0,True
+c242,hunter communications technologies,hunter,2026Q1,0,0.0,True
+c243,building products leaf home lhs borrower investment type first lien secured debt,leaf lhs,2026Q1,0,0.0,True
+c244,non controlled non affiliated investments 1st lien secured loans united states of america radiate instrument 1st lien term loan industry telecommunications rate s 4 00,radiate,2026Q1,0,0.0,True
+c245,matrix42 gmbh one stop 3 non affiliated issuer,matrix42 gmbh one stop 3 non affiliated issuer,2026Q1,0,0.0,True
+c246,dune,dune,2026Q1,0,0.0,True
+c247,non controlled non affiliated investments telecommunications taoglas first lien senior secured loan,taoglas,2026Q1,0,0.0,True
+c248,clearstead advisors,clearstead,2026Q1,0,0.0,True
+c249,health care providers services practice plus practice plus practice plus investment type first lien secured debt,practice practice,2026Q1,0,0.0,True
+c250,csc,csc,2026Q1,1,1.0,True
+c251,mediaocean non affiliated issuer,mediaocean,2026Q1,0,0.0,True
+c252,rad clo 25,rad,2026Q1,1,,False
+c253,investments non controlled non affiliated debt investments interactive media services triple lift,triple lift,2026Q1,0,0.0,True
+c254,us corporate debt 1st lien senior secured debt bhg,bhg,2026Q1,0,0.0,True
+c255,american castanea pbc senior secured 2,castanea pbc,2026Q1,0,,False
+c256,sperry,sperry,2026Q1,0,0.0,True
+c257,whf strs ohio senior loan fund subordinated note,whf strs,2026Q1,0,0.0,True
+c258,zodiac pool solutions,zodiac pool,2026Q1,0,0.0,True
+c259,ftai infrastructure and fip rr member,ftai fip,2026Q2,0,0.0,True
+c260,haystack first lien senior secured term loan,haystack,2026Q1,0,0.0,True
+c261,retail services wis 1 non affiliated issuer,wis,2026Q1,0,0.0,True
+c262,dr scholls member,dr scholls,2026Q1,1,0.0,False
+c263,marcone yellowstone one stop 4 non affiliated issuer,marcone yellowstone,2026Q1,0,0.0,True
+c264,diversified consumer services legacy com lotus first lien secured debt,lotus,2026Q1,0,0.0,True
+c265,aerospace defense kaman kaman investment type first lien secured debt,kaman kaman,2026Q1,1,0.0,False
+c266,anasazi medical payment solutions,anasazi payment,2026Q1,0,0.0,True
+c267,growthcurve capital sunrise invest,growthcurve sunrise,2026Q1,0,0.0,True
+c268,resolute investment managers,resolute managers,2026Q1,1,1.0,True
+c269,mai capital management financial services 2,mai,2026Q1,0,0.0,True
+c270,non controlled non affiliated investments metals mining elevation newco,elevation,2026Q1,0,0.0,True
+c271,investments non controlled non affiliated debt investments industry software flexera software first lien term loan reference rate and spread sofr 4 50 all in rate 8 15 date 8 13 2025 maturity date 8 16 2032,industry software,2026Q1,0,0.0,True
+c272,portfolio non controlled non affiliated investments 1st lien secured loans united states of america rkg newco instrument 1st lien revolver industry consumer products rate s 5 50,rkg,2026Q1,0,0.0,True
+c273,hyphen solutions,hyphen,2026Q1,0,0.0,True
+c274,env automation,env automation,2026Q1,0,0.0,True
+c275,runzy,runzy,2026Q1,1,1.0,True
+c276,scp eye care,scp,2026Q1,0,0.0,True
+c277,cdk global,cdk,2026Q1,1,0.0,False
+c278,portfolio debt securities united states consumer products services quip nyc,quip nyc,2026Q1,0,0.0,True
+c279,terrybear,terrybear,2026Q1,1,1.0,True
+c280,first lien secured debt issuer name emergency care partners,emergency,2026Q1,0,0.0,True
+c281,investments united states debt investments diversified financials ilending investment type unitranche first lien term maturity dissolution date 12 2028,ilending,2026Q1,1,1.0,True
+c282,trinity air consultants 1 non affiliated issuer,trinity,2026Q1,0,0.0,True
+c283,magenta security,magenta,2026Q1,1,0.0,False
+c284,investments united states debt investments software services perforce software,perforce,2026Q1,1,1.0,True
+c285,global academic first lien senior secured term loan 2,academic,2026Q1,0,0.0,True
+c286,kkr financial clo,kkr,2026Q1,1,,False
+c287,berlin packaging first lien senior secured loan non affiliated issuer,berlin,2026Q1,0,0.0,True
+c288,emerus,emerus,2026Q1,0,0.0,True
+c289,ceres pharma nv first lien senior secured term loan 2,ceres nv,2026Q1,0,0.0,True
+c290,ensemble rcm,ensemble rcm,2026Q1,0,0.0,True
+c291,investments united states debt investments health care equipment services promptcare,promptcare,2026Q1,0,0.0,True
+c292,spectrum safety solutions,spectrum safety,2026Q1,0,0.0,True
+c293,msm acquisitions,msm,2026Q1,1,1.0,True
+c294,hmh education,hmh,2026Q1,0,0.0,True
+c295,construction engineering trench plate rental trench plate rental investment type first lien secured debt,trench plate,2026Q1,0,0.0,True
+c296,premium,premium,2026Q1,0,0.0,True
+c297,finthrive software,finthrive,2026Q1,1,1.0,True
+c298,investmentsnon controlled non affiliated debt investments software securonix,securonix,2026Q1,1,0.0,False
+c299,a r logistics,logistics,2026Q1,1,1.0,True
+c300,lbc woodlands and lbc woodlands first lien senior secured revolving loan,lbc woodlands,2026Q2,0,0.0,True
+c301,investment non affiliated issuer first lien debt alpine ii transportation cargo 3,alpine ii,2026Q1,0,0.0,True
+c302,reddy ice member,reddy ice,2026Q2,0,0.0,True
+c303,credit fund first lien debt schp,schp,2026Q1,0,0.0,True
+c304,tilt finance,tilt,2026Q1,0,0.0,True
+c305,cannabis,cannabis,2026Q1,0,0.0,True
+c306,white plains linen interest,white plains,2026Q1,1,1.0,True
+c307,craftable ii,craftable,2026Q1,0,0.0,True
+c308,wrench first lien senior secured revolving loan non affiliated issuer,wrench,2026Q1,1,1.0,True
+c309,surplus solutions,surplus,2026Q1,0,0.0,True
+c310,gapco aiv interholdco,gapco aiv,2026Q1,0,0.0,True
+c311,pikes peak clo 10,pikes peak,2026Q1,1,,False
+c312,diversified consumer services legends legends hospitality,legends legends,2026Q1,0,0.0,True
+c313,kaseya second lien senior secured loan,kaseya,2026Q1,1,1.0,True
+c314,arctiq,arctiq,2026Q1,0,0.0,True
+c315,pineapple german gmbh one stop 2 non affiliated issuer,pineapple german,2026Q1,0,0.0,True
+c316,jackson hewitt tax service first lien,jackson hewitt,2026Q1,0,0.0,True
+c317,research now,now,2026Q1,0,0.0,True
+c318,commercial services supplies united site services pecf uss iii investment type first lien secured debt,site pecf,2026Q1,0,0.0,True
+c319,americo chemical products,americo chemical,2026Q1,0,0.0,True
+c320,accommodations plus technologies first lien senior secured loan non affiliated issuer,accommodations,2026Q1,0,0.0,True
+c321,accurus aerospace revolver,accurus,2026Q1,0,0.0,True
+c322,centivo member,centivo,2026Q1,0,0.0,True
+c323,r1,r1,2026Q1,0,0.0,True
+c324,zinc and marmic fire safety,zinc marmic,2026Q2,0,0.0,True
+c325,transit technologies first lien senior secured loan 2,transit,2026Q2,0,,False
+c326,statinmed,statinmed,2026Q1,1,,False
+c327,jetson,jetson,2026Q1,0,0.0,True
+c328,us corporate debt first lien senior secured u s debt cannabis beleaf medical,beleaf,2026Q1,0,0.0,True
+c329,jetblue 2019 1 class b pass through trust structured secured note,jetblue pass,2026Q1,0,0.0,True
+c330,urgent dso member,urgent dso,2026Q1,1,1.0,True
+c331,senior secured loans first lien life science senior secured loans omniguide,science omniguide,2026Q1,1,1.0,True
+c332,world micro,micro,2026Q1,0,0.0,True
+c333,usa industries first lien debt,industries,2026Q1,0,0.0,True
+c334,investments united states debt investments consumer services tree guardians investment type senior secured first lien term loan interest term s 450,tree guardians,2026Q1,0,0.0,True
+c335,loparex b v second lien senior secured loan 2 non affiliated,loparex,2026Q1,1,1.0,True
+c336,first student,student,2026Q1,0,0.0,True
+c337,redwood,redwood,2026Q1,0,0.0,True
+c338,jacent member,jacent,2026Q1,0,0.0,True
+c339,investmentsnon controlled non affiliated debt investments industrial conglomerates aptean,conglomerates aptean,2026Q1,1,0.0,False
+c340,portfolio debt investments diversified telecommunication services zayo,zayo,2026Q1,0,0.0,True
+c341,forza insurance,forza,2026Q1,0,0.0,True
+c342,tennessee first lien 3,tennessee,2026Q1,0,0.0,True
+c343,novaria member,novaria,2026Q1,0,0.0,True
+c344,investments united states debt investments health care equipment services avalign technologies,avalign,2026Q1,1,1.0,True
+c345,lav gear member,lav gear,2026Q1,1,1.0,True
+c346,career team,career,2026Q1,0,0.0,True
+c347,american pet resort,pet resort,2026Q1,0,0.0,True
+c348,wyndham hotels resorts,wyndham hotels,2026Q1,0,0.0,True
+c349,hi,hi,2026Q1,1,1.0,True
+c350,advanced barrier extrusions,barrier extrusions,2026Q1,0,,False
+c351,galway borrower member,galway,2026Q2,0,0.0,True
+c352,daxko one stop 3 non affiliated issuer,daxko,2026Q1,0,0.0,True
+c353,xeinadin first lien senior secured term loan 3,xeinadin,2026Q1,0,0.0,True
+c354,bcpe pequod senior secured,bcpe pequod,2026Q1,0,0.0,True
+c355,investments in affiliate portfolio companies first lien senior secured debt datalink,datalink,2026Q1,1,0.0,False
+c356,investments non controlled non affiliate first lien debt air freight logistics stg distribution type term loan reference rate and spread 8 00,stg,2026Q1,1,0.0,False
+c357,credit fund first lien debt ap plastics,ap plastics,2026Q1,0,0.0,True
+c358,chemicals aspen aerogels,aspen aerogels,2026Q1,0,0.0,True
+c359,cstl 2026 gate3 e,cstl,2026Q1,0,0.0,True
+c360,diligent first lien 1 non affiliated issuer,diligent,2026Q1,0,0.0,True
+c361,investmentsnon controlled non affiliated debt investments real estate management development associations,associations,2026Q1,0,0.0,True
+c362,senior secured loans second lien qc,qc,2026Q1,0,0.0,True
+c363,first lien secured debt issuer name north american rail solutions,rail,2026Q1,0,0.0,True
+c364,logix,logix,2026Q1,0,0.0,True
+c365,best friends pet care first lien senior secured loan 1,best friends,2026Q1,0,0.0,True
+c366,silk iii and silk i,silk silk,2026Q2,0,0.0,True
+c367,investments non controlled non affiliated debt investments health care providers services med parentco,med parentco,2026Q1,0,0.0,True
+c368,fiton,fiton,2026Q1,0,0.0,True
+c369,trailhead media,trailhead,2026Q1,0,0.0,True
+c370,investments united kingdom debt investments commercial professional services nurture landscapes investment type unitranche first lien term loan interest term sn 650 interest rate 10 25 maturity dissolution date 06 2028,nurture landscapes,2026Q1,0,0.0,True
+c371,iri,iri,2026Q2,0,0.0,True
+c372,mid florida endodontics management,mid florida,2026Q1,0,0.0,True
+c373,portfolio debt investments structured note thayr 2017 1a er investment collateralized loan obligation interest rate 12 80,thayr er,2026Q1,1,,False
+c374,excelligence learning,excelligence,2026Q1,0,0.0,True
+c375,hdc hw secured debt 1,hdc hw,2026Q1,1,1.0,True
+c376,saber and mshc,saber mshc,2026Q2,0,0.0,True
+c377,wittur gmbh capital goods 2,wittur,2026Q1,0,0.0,True
+c378,united flow technologies member,flow technologies,2026Q1,0,0.0,True
+c379,rad clo 16,rad,2026Q1,0,,False
+c380,investments netherlands debt investments commercial and professional services avidity b v investment type unitranche first lien,avidity,2026Q1,0,0.0,True
+c381,investments united states debt investments health care equipment services grapetree medical staffing,grapetree staffing,2026Q1,1,1.0,True
+c382,slick innovations,slick innovations,2026Q1,0,0.0,True
+c383,portfolio debt securities united states multi sector senior credit 2022 type of investment secured loan investment date january 30,sector january,2026Q1,0,0.0,True
+c384,transform interest non affiliated issuer,transform,2026Q1,1,1.0,True
+c385,portfolio debt investments healthcare providers and services medical solutions,healthcare providers,2026Q1,1,1.0,True
+c386,transform interest,transform,2026Q1,1,1.0,True
+c387,core main non affiliated issuer,core main,2026Q1,0,0.0,True
+c388,bly us 2 non affiliated issuer,bly,2026Q1,0,0.0,True
+c389,confine visual 2 emerald jv,confine visual,2026Q1,0,0.0,True
+c390,worldwide express operations,worldwide express,2026Q1,0,0.0,True
+c391,avison young,avison young,2026Q1,1,,False
+c392,meta,meta,2026Q1,0,0.0,True
+c393,portfolio debt securities united states other healthcare services renalogic,renalogic,2026Q1,0,0.0,True
+c394,us corporate debt 1st lien senior secured debt salisbury house,salisbury house,2026Q1,0,0.0,True
+c395,investments australia debt investments commercial and professional services ancora pty investment type unitranche first lien delayed draw term loan interest term s 500,australia ancora,2026Q1,0,0.0,True
+c396,irb verdelite jv,irb,2026Q1,0,0.0,True
+c397,evriholder,evriholder,2026Q1,0,0.0,True
+c398,kaseya interest non affiliated issuer,kaseya,2026Q1,1,1.0,True
+c399,bonterra,bonterra,2026Q1,0,0.0,True
