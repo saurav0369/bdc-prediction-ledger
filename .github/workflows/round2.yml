@@ -1,0 +1,34 @@
+name: Ledger round 2
+
+# Seals forecasts for 2026Q4 and scores the second-quarter holdout. See ledger/prereg_round2.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  seal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: {WORKDIR: /tmp/round2_work}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse to seal twice
+        run: test ! -f ledger/round2/manifest.json
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install numpy pandas scipy scikit-learn pyarrow requests cryptography opentimestamps-client
+      - run: python ledger/round2/run.py
+      - name: OpenTimestamps stamp of the plaintext hash (the plaintext itself is never committed)
+        continue-on-error: true
+        run: ots stamp "$WORKDIR/ledger_round2.csv" && cp "$WORKDIR/ledger_round2.csv.ots" ledger/round2/ledger_round2.csv.ots
+      - name: Commit public outputs only
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger/round2/manifest.json ledger/round2/forecasts.enc.json
+          git add ledger/round2/ledger_round2.csv.ots || true
+          git commit -m "Ledger round 2: sealed (encrypted) deep-markdown forecasts for 2026Q4"
+          git add ledger/round2/holdout_2026Q2.md ledger/round2/holdout_2026Q2.json
+          git commit -m "Ledger round 2: second-quarter holdout scored"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
