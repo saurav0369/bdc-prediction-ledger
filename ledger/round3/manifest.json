@@ -1,0 +1,40 @@
+{
+ "round": "3",
+ "sealed_utc": "2026-12-25T08:14:17Z",
+ "as_of_quarter": "2026Q3",
+ "predicts": "deep markdown in 2026Q4 under the corrected label, debt only",
+ "rows": 15213,
+ "companies_approx": 8034,
+ "rows_at_90_or_more": 14414,
+ "dropped_outcome_already_public": 0,
+ "bdcs_with_2026Q3_data": 171,
+ "bdcs_with_later_data": 0,
+ "train_rows": 108357,
+ "train_events": 864,
+ "mean_prediction": {
+  "base_rate": 0.007945,
+  "logistic": 0.008387,
+  "boosting": 0.007276
+ },
+ "plaintext_sha256": "057bb40736d0e91e217b7d81175852b7d3abe2c5a9bf24968eb8d505327831ad",
+ "encrypted_file": "forecasts.enc.json",
+ "encrypted_sha256": "cd99a600da005b446f9a8db1b82947b0433bb042df322bab3ac9185c095d77a7",
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.9.1"
+ },
+ "code_sha256": {
+  "ledger/prereg_round3.md": "6514a47c92a1d4101d5d71d9ae88896b8cd0972ff418242f2276b14062256e94",
+  "ledger/round3/common.py": "505ceda47f5294f95e7927a0ca9cc81e03d5493b2b2868d5b27a4c2d291a633f",
+  "ledger/round3/companies.py": "f23593d5e271d063b8b5bbc268d2b467deda370f533f9e32db125dd7bf08fb30",
+  "ledger/round3/run.py": "a9439f61c8c41f269c3d1b4e5b31bafa8c2e275ea1d00248001700272d834e47",
+  "ledger/round3/score.py": "afff2428122868da5bc90af07d85d7f350d9b7f29e220d42d5600c845a3b757f",
+  "ledger/round2/common.py": "447ada690600bba033011d0c8aed8d890e6671d8b93bcb68f0e0e514af709d83",
+  "ledger/round2/public_key.pem": "d7f1923d9d47eb0383db004040d91ec3f655fd7a468e5636d98e31ae021fb5e0",
+  "ledger/round1c/forecast.py": "78b8b0406dcb44b8a783b1e16da348db5dde20c90fe64370a78917acc33a4a47",
+  "src/baselines.py": "78008d342d314431168beb9b8525f716a8078d68b3ea033eb3cdfeddd988298e",
+  "src/bdc_audit.py": "dad51a31db55772f19a49447a3f6f9a1a254af45a695b73c8edbe741bdba9da3"
+ }
+}
