@@ -3,13 +3,13 @@
 
 - every pre-registration still matches the hash in its OpenTimestamps proof
 - the round 1 scoring rules match the published hash
-- the round 1c ciphertext matches its manifest
+- the round 1c, 1c-full and 2 ciphertexts match their manifests
 - each OpenTimestamps proof commits to the expected hash, and whether it is already anchored in Bitcoin
 
 After a reveal, pass the revealed files to check them too:
-  python verify.py --round1 ledger_round1.csv --round1c-key round1c_private.pem
+  python verify.py --round1 ledger_round1.csv --round1c-key round1c_private.pem --round2-key round2_private.pem
 
-Standard library only (the round 1c decryption also needs `cryptography`).
+Standard library only (decrypting a revealed round also needs `cryptography`).
 For a full check of a proof against the Bitcoin blockchain, use the OpenTimestamps client: `ots verify <file>.ots`.
 """
 import argparse, base64, glob, hashlib, json, os, sys
@@ -48,6 +48,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--round1', help='revealed ledger_round1.csv')
     ap.add_argument('--round1c-key', help='published round 1c private key (PEM)')
+    ap.add_argument('--round2-key', help='published round 2 private key (PEM)')
     a = ap.parse_args()
 
     print('Pre-registrations (file hash = hash committed in its OpenTimestamps proof)')
@@ -73,15 +74,16 @@ def main():
     if a.round1:
         report(sha(a.round1) == man['sha256'], 'revealed predictions match the sealed hash')
 
-    for label, sub, otsname in [('Round 1c (sealed 2026-12-07, encrypted)', 'round1c', 'ledger_round1c.csv.ots'),
-                                ('Round 1c-full (sealed 2026-12-11, encrypted)', 'round1c_full', 'ledger_round1c_full.csv.ots')]:
-        check_1c(label, os.path.join(ROOT, 'ledger', sub), otsname, a.round1c_key)
+    for label, sub, otsname, key in [('Round 1c (sealed 2026-12-07, encrypted)', 'round1c', 'ledger_round1c.csv.ots', a.round1c_key),
+                                     ('Round 1c-full (sealed 2026-12-11, encrypted)', 'round1c_full', 'ledger_round1c_full.csv.ots', a.round1c_key),
+                                     ('Round 2 (sealed 2026-12-25, encrypted)', 'round2', 'ledger_round2.csv.ots', a.round2_key)]:
+        check_encrypted(label, os.path.join(ROOT, 'ledger', sub), otsname, key)
 
     print('\nAll checks passed.' if ok_all else '\nSome checks FAILED.')
     sys.exit(0 if ok_all else 1)
 
 
-def check_1c(label, d, otsname, keyfile):
+def check_encrypted(label, d, otsname, keyfile):
     if not os.path.exists(os.path.join(d, 'manifest.json')):
         return
     print('\n' + label)
