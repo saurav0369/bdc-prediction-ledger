@@ -19,6 +19,7 @@ Every test with a bar set in advance is also listed, with dates, in [SCOREBOARD.
 
 **What did not work.**
 - **Shadow NAV** (pre-registered): loan-level forecasts did not become fund-level markdown forecasts (top-5% dollar capture +0.013 [−0.006, +0.026]; fund-level Spearman 0.135 [−0.07, +0.34]). [`shadow/results.md`](../shadow/results.md).
+- **Mark-change model (round 1c):** its first backtest, mostly on 2026Q1, showed a fund-level correlation of 0.35 [0.12, 0.54]. With both 2026 quarters complete it falls to 0.12 [−0.10, 0.31], below a naive measure (0.20). Both backtests are descriptive; the sealed 2026Q4 forecasts decide. [`ledger/round1c/backtest.md`](../ledger/round1c/backtest.md), [`ledger/round1c_full/backtest.md`](../ledger/round1c_full/backtest.md).
 - **Lender and manager marking style:** fund-level persistence fails once same-manager peers are excluded (0.35 [−0.00, 0.64]); manager level passes narrowly (0.52 [0.01, 0.86]) but fails on disjoint borrowers (R1: −0.17 [−0.68, 0.49]). Not established.
 - The state-space "borrower world model" ranked significantly worse than boosting in every test.
 - An earlier 60-case pilot with a 7B model showed the same LLM pattern: [`results/pilot_llm/`](../results/pilot_llm/).
