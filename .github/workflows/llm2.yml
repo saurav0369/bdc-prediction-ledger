@@ -7,8 +7,6 @@ on:
         description: "smoke, build or run"
         required: true
         default: run
-  schedule:
-    - cron: "23 */3 * * *"
 
 permissions:
   contents: write
