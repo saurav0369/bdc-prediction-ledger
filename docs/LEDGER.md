@@ -1,6 +1,6 @@
 # The sealed forecasting ledger
 
-Each round commits to its forecasts before the outcomes exist: a SHA-256 hash (or, for round 1c, an encrypted file) is published, the scoring rules are fixed, and the commitment is stamped with OpenTimestamps so it is anchored in Bitcoin. Run `python verify.py` from the repository root to check all of it.
+Each round commits to its forecasts before the outcomes exist: a SHA-256 hash (or, from round 1c on, an encrypted file) is published, the scoring rules are fixed, and the commitment is stamped with OpenTimestamps so it is anchored in Bitcoin. Run `python verify.py` from the repository root to check all of it.
 
 ## Rounds
 
@@ -8,7 +8,8 @@ Each round commits to its forecasts before the outcomes exist: a SHA-256 hash (o
 |---|---|---|---|---|---|---|
 | 1 | 2026-11-27 23:56 | 2026Q3 | 2026Q4 deep markdowns, all models | 1,082 | predictions SHA-256 `083f97a3d4f50da4d18ad9a0be958fac7d2177af039dadeb7e41aa06ed65c737`; scoring rules `d4b4242c0e709416f823e1e5b1e9393bc9328b36775643d56c3b318120d7e43d`; OpenTimestamps proof in [`ledger/timestamps/`](../ledger/timestamps/) | Sealed; reveal after the 2026Q4 filings |
 | 1c | 2026-12-07 10:43 | 2026Q3 | 2026Q4 mark change per holding | 911 (3 BDCs) | encrypted file, plaintext hash and manifest in [`ledger/round1c/`](../ledger/round1c/); rules [`ledger/prereg_round1c.md`](../ledger/prereg_round1c.md) | Sealed (encrypted commit-reveal); key published at scoring |
-| 1c-full | 2026-12-11 22:26 | 2026Q3 | same, all BDCs | 24,326 (146 BDCs) | [`ledger/prereg_round1c_amendment.md`](../ledger/prereg_round1c_amendment.md); runs daily until 150+ BDCs have 2026Q3 data | Waiting for SEC data |
+| 1c-full | 2026-12-11 22:26 | 2026Q3 | same, all BDCs | 24,326 (146 BDCs) | [`ledger/prereg_round1c_amendment.md`](../ledger/prereg_round1c_amendment.md); sealed automatically once 150+ BDCs had 2026Q3 data | Sealed (encrypted); key published at scoring |
+| 2 | 2026-12-25 07:32 | 2026Q3 | 2026Q4 deep markdowns, headline model, debt only | 15,689 borrowers (171 BDCs) | encrypted file, plaintext hash and manifest in [`ledger/round2/`](../ledger/round2/); rules [`ledger/prereg_round2.md`](../ledger/prereg_round2.md) | Sealed (encrypted); key published at scoring |
 
 Forward lender tests R1, F1 and F2 are pre-registered in [`ledger/prereg_round1_addendum.md`](../ledger/prereg_round1_addendum.md) (SHA-256 `2f91f264…ff65`). Since 2026-12-08 every version of every pre-registration file gets an OpenTimestamps (Bitcoin) proof automatically: [`ledger/timestamps/prereg/`](../ledger/timestamps/prereg/).
 
