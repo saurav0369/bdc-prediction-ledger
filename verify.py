@@ -65,6 +65,13 @@ def main():
         else:
             report(True, f'{path_part} (earlier version)', f'{h[:12]}…, {status}')
 
+    # The current text of every pre-registration needs its own proof, so an edited file is caught.
+    current = glob.glob(os.path.join(ROOT, 'ledger/prereg_*.md')) + glob.glob(os.path.join(ROOT, '**/*PREREGISTRATION*.md'), recursive=True)
+    for f in sorted(current):
+        proof = os.path.join(ROOT, 'ledger/timestamps/prereg', f"{rel(f).replace(os.sep, '_')}.{sha(f)}.ots")
+        if not os.path.exists(proof):
+            report(False, rel(f), 'the current text has no timestamp proof: it was edited after stamping, or is not stamped yet')
+
     print('\nRound 1 (sealed 2026-11-27)')
     man = json.load(open(os.path.join(ROOT, 'ledger/ledger_round1_manifest.json')))
     rules = os.path.join(ROOT, 'ledger', man['scoring_rules_file'])
