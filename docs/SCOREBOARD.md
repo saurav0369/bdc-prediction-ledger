@@ -1,6 +1,6 @@
 # Scoreboard: every test with a bar set in advance
 
-Each row is a test whose pass bar was written down before the run: in the notebook (early holdout runs) or as a pre-registration committed to this repository. Failures and corrections stay on the board. Intervals are 95%, from bootstraps that resample borrower names unless noted. One company can appear under several names; resampling companies instead changes no verdict on the headline or LLM tests ([re-analysis](../ledger/round3/reanalysis.md)).
+Each row is a test whose pass bar was written down before the run: in the notebook (early holdout runs) or as a pre-registration committed to this repository. Failures and corrections stay on the board. Intervals are 95%, from bootstraps that resample borrower names unless noted. One company can appear under several names; resampling companies instead changes no conclusion for debt in either 2026 quarter or for the LLM tests on all cases ([re-analysis](../ledger/round3/reanalysis.md)).
 
 **So far:** 38 verdicts, failures included. Two were corrected by an erratum, and three come from a re-analysis that was not blind. Six more tests are sealed.
 
