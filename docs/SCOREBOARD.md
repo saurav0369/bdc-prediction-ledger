@@ -2,7 +2,7 @@
 
 Each row is a test whose pass bar was written down before the run: in the notebook (early holdout runs) or as a pre-registration committed to this repository. Failures and corrections stay on the board. Intervals are 95%, from bootstraps that resample borrowers unless noted.
 
-**So far:** 27 verdicts, failures included, one of them corrected by an erratum. Five more are sealed or running.
+**So far:** 32 verdicts, failures included, two of them corrected by an erratum. Four more tests are sealed.
 
 ## Data model on the 2026 holdout
 
@@ -23,6 +23,7 @@ Each row is a test whose pass bar was written down before the run: in the notebo
 | 2026-11-29 | Same, excluding same-manager peers | same | 0.35 [−0.00, 0.64] | Fail |
 | 2026-11-29 | Same, corrected manager map (run after seeing the previous row) | same | 0.35 [−0.00, 0.64] | Fail |
 | 2026-11-29 | Manager position persists, first lien | same, with permutation and planted-bias controls | 0.52 [0.01, 0.86] | Pass (narrow) |
+| 2026-11-29 | Manager position persists, all debt (secondary) | same | 0.39 [−0.03, 0.73] | Fail |
 | 2026-11-29 | Manager slowness to mark down persists | same | 0.23 [−0.37, 0.78] | Fail (underpowered) |
 | 2026-11-29 | R1: manager position on borrowers not co-held earlier | same | −0.17 [−0.68, 0.49] | Fail |
 
@@ -47,7 +48,17 @@ H1: boosting AUC minus LLM AUC (positive favours boosting). H2: LLM Brier minus 
 | H2, committee | **corrected:** no difference shown ([erratum](../results/step2/ERRATUM.md)) | **corrected:** no difference shown |
 | H4, LLM as an extra input to boosting (gain ≥ 0.01, interval above 0) | +0.006 [−0.001, +0.013] — adds nothing | — |
 
-## Sealed or running
+## Committees on all cases ([`llm2/PREREGISTRATION_2b.md`](../llm2/PREREGISTRATION_2b.md), scored 2026-12-25)
+
+This extension was decided after the 120-case committee result above and pre-registered as such. It was scored on the answers returned by the cut-off, 2026-12-24 23:59 UTC. Full results: [`results/step2b/`](../results/step2b/results.md).
+
+| Test | 120B (371 of 400 cases) | 20B (370 of 400 cases) |
+|---|---|---|
+| H1b, committee, all scored cases (primary) | +0.053 [+0.010, +0.101] — data model better | +0.091 [+0.045, +0.140] — data model better |
+| H2b, committee vs base rate (Brier) | no difference shown | no difference shown |
+| H1b on the new cases only (no bar) | +0.040 [−0.029, +0.113] | +0.100 [+0.008, +0.201] |
+
+## Sealed
 
 | Sealed (UTC) | Test | Resolves |
 |---|---|---|
@@ -55,6 +66,5 @@ H1: boosting AUC minus LLM AUC (positive favours boosting). H2: LLM Brier minus 
 | 2026-11-29 | F1, F2: manager position and slowness on new episodes | 2026Q4 filings onward |
 | 2026-12-07 | Round 1c: mark-change forecasts, tests C1–C3 (encrypted) | 2026Q4 filings |
 | 2026-12-11 | Round 1c-full: same, 24,326 holdings at 146 BDCs (encrypted) | 2026Q4 filings |
-| 2026-12-07 | Step 2b: committees on all 400 cases | running |
 
 Run `python verify.py` to check every hash and timestamp behind this table.

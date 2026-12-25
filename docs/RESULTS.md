@@ -9,9 +9,9 @@ Every test with a bar set in advance is also listed, with dates, in [SCOREBOARD.
 - Boosting ranks significantly better than every single-analyst setup (LLM AUC 0.64–0.81 vs 0.91). Single analysts are no better than the current mark (0.85).
 - Committees (120 cases): boosting significantly better for 20B; **no difference shown for 120B** (+0.055 [−0.004, +0.120]). As pre-registered, the paper's title now names single analysts.
 - The LLM adds no information as an extra input to boosting (+0.006 [−0.001, +0.013]).
-- On loans still marked ≥ 90%, the LLMs are near chance (0.45–0.59); boosting 0.78.
+- On loans still marked ≥ 90%, single analysts are near chance (0.45–0.59); boosting 0.78.
 - **Erratum:** an early report said committees were better calibrated than the base rate; that used wrong weights on the committee subset and is withdrawn. [`results/step2/ERRATUM.md`](../results/step2/ERRATUM.md).
-- **Running:** committees on all 400 cases (step 2b), pre-registered with a disclosed reason: [`llm2/PREREGISTRATION_2b.md`](../llm2/PREREGISTRATION_2b.md).
+- **Committees on all cases** (extension decided after the 120-case result and [pre-registered as such](../llm2/PREREGISTRATION_2b.md); 371 and 370 of 400 cases scored by the cut-off): boosting ranks significantly better than both, by +0.053 [+0.010, +0.101] (120B) and +0.091 [+0.045, +0.140] (20B). On the new cases alone the 120B gap is not significant (+0.040 [−0.029, +0.113]). Committees are not better calibrated than the base rate, and rank no better than the current mark. On loans still marked ≥ 90% they are above chance (0.65 and 0.64). [`results/step2b/`](../results/step2b/results.md).
 
 **Why the LLMs fail (exploratory, post hoc).** Told the base rate, the analysts mostly repeat it; without it, one answer (5%) covers 57–75% of loans; committee gains come from averaging personas, not debate; on healthy-looking loans they give one answer and ignore the coupon and lender disagreement. [`results/exploratory/`](../results/exploratory/).
 
