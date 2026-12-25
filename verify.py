@@ -3,7 +3,7 @@
 
 - every pre-registration still matches the hash in its OpenTimestamps proof
 - the round 1 scoring rules match the published hash
-- the round 1c, 1c-full and 2 ciphertexts match their manifests
+- the round 1c, 1c-full, 2 and 3 ciphertexts match their manifests
 - each OpenTimestamps proof commits to the expected hash, and whether it is already anchored in Bitcoin
 
 After a reveal, pass the revealed files to check them too:
@@ -48,7 +48,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--round1', help='revealed ledger_round1.csv')
     ap.add_argument('--round1c-key', help='published round 1c private key (PEM)')
-    ap.add_argument('--round2-key', help='published round 2 private key (PEM)')
+    ap.add_argument('--round2-key', help='published private key of rounds 2 and 3 (PEM)')
     a = ap.parse_args()
 
     print('Pre-registrations (file hash = hash committed in its OpenTimestamps proof)')
@@ -76,7 +76,8 @@ def main():
 
     for label, sub, otsname, key in [('Round 1c (sealed 2026-12-07, encrypted)', 'round1c', 'ledger_round1c.csv.ots', a.round1c_key),
                                      ('Round 1c-full (sealed 2026-12-11, encrypted)', 'round1c_full', 'ledger_round1c_full.csv.ots', a.round1c_key),
-                                     ('Round 2 (sealed 2026-12-25, encrypted)', 'round2', 'ledger_round2.csv.ots', a.round2_key)]:
+                                     ('Round 2 (sealed 2026-12-25, encrypted)', 'round2', 'ledger_round2.csv.ots', a.round2_key),
+                                     ('Round 3 (sealed 2026-12-25, encrypted with the round 2 key)', 'round3', 'ledger_round3.csv.ots', a.round2_key)]:
         check_encrypted(label, os.path.join(ROOT, 'ledger', sub), otsname, key)
 
     print('\nAll checks passed.' if ok_all else '\nSome checks FAILED.')
