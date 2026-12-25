@@ -26,6 +26,7 @@ notebooks/  the Kaggle runs above
 ledger/     scoring rules and manifests for sealed rounds (predictions withheld until reveal)
 llm2/       pre-registered LLM test: cases, labels, prompts, runner, scoring, per-case outputs
 shadow/     pre-registered shadow NAV test
+audit/      check of the deep-markdown events against the raw holdings (results in results/audit/)
 results/    holdout tables, robustness checks, LLM results and erratum, exploratory analyses, pilot
 ```
 

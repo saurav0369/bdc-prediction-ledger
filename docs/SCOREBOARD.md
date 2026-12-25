@@ -1,8 +1,8 @@
 # Scoreboard: every test with a bar set in advance
 
-Each row is a test whose pass bar was written down before the run: in the notebook (early holdout runs) or as a pre-registration committed to this repository. Failures and corrections stay on the board. Intervals are 95%, from bootstraps that resample borrowers unless noted.
+Each row is a test whose pass bar was written down before the run: in the notebook (early holdout runs) or as a pre-registration committed to this repository. Failures and corrections stay on the board. Intervals are 95%, from bootstraps that resample borrower names unless noted. One company can appear under several names; resampling companies instead changes no verdict on the headline or LLM tests ([re-analysis](../ledger/round3/reanalysis.md)).
 
-**So far:** 35 verdicts, failures included, two of them corrected by an erratum. Five more tests are sealed.
+**So far:** 38 verdicts, failures included. Two were corrected by an erratum, and three come from a re-analysis that was not blind. Six more tests are sealed.
 
 ## Data model on the 2026 holdout
 
@@ -24,6 +24,16 @@ The same trained model on the next quarter: 2026Q2 borrowers, 2026Q3 outcomes (1
 | 2026-12-25 | T1: boosting, debt only | AUC ≥ 0.75 and Brier ≤ base rate | 0.902 [0.866, 0.935] | Pass |
 | 2026-12-25 | T2: boosting beats ranking by current mark | gain ≥ 0.02, interval above 0 | +0.051 [+0.012, +0.092] | Pass |
 | 2026-12-25 | T3: boosting on loans still marked ≥ 90% (30 events) | interval above 0.50 | 0.783 [0.687, 0.870] | Pass |
+
+## Corrected label, both quarters ([`ledger/prereg_round3.md`](../ledger/prereg_round3.md), Part B)
+
+**Not a blind test.** An [audit](../results/audit/both_quarters/summary.md) found that 44 of the 187 original events in the two 2026 quarters were partly or wholly produced by averaging. The label was corrected after seeing the audit of the first holdout, then applied to both quarters (21,160 borrower-quarters, 150 events). Intervals resample companies. The blind test is the sealed round 3.
+
+| Date (UTC) | Test | Bar | Result | Verdict |
+|---|---|---|---|---|
+| 2026-12-25 | T1: boosting, corrected label | AUC ≥ 0.75 and Brier ≤ base rate | 0.930 [0.907, 0.950] | Pass (not blind) |
+| 2026-12-25 | T2: boosting beats ranking by current mark | gain ≥ 0.02, interval above 0 | +0.049 [+0.022, +0.079] | Pass (not blind) |
+| 2026-12-25 | T3: boosting on loans still marked ≥ 90% (44 events) | interval above 0.50 | 0.843 [0.786, 0.893] | Pass (not blind) |
 
 ## Lender and manager marking
 
@@ -76,6 +86,7 @@ This extension was decided after the 120-case committee result above and pre-reg
 | 2026-11-29 | F1, F2: manager position and slowness on new episodes | 2026Q4 filings onward |
 | 2026-12-07 | Round 1c: mark-change forecasts, tests C1–C3 (encrypted) | 2026Q4 filings |
 | 2026-12-11 | Round 1c-full: same, 24,326 holdings at 146 BDCs (encrypted) | 2026Q4 filings |
-| 2026-12-25 | Round 2: 2026Q4 deep markdowns, headline model, 15,689 borrowers, tests T1–T3 (encrypted) | 2026Q4 filings |
+| 2026-12-25 | Round 2: 2026Q4 deep markdowns, headline model, 15,689 borrower names, tests T1–T3 (encrypted) | 2026Q4 filings |
+| 2026-12-25 | Round 3, the main test: same under the corrected label, 15,213 borrower names (encrypted) | 2026Q4 filings |
 
 Run `python verify.py` to check every hash and timestamp behind this table.
