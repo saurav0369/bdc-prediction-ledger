@@ -8,7 +8,7 @@ python verify.py                                  # seals, hashes and Bitcoin ti
 pytest -q tests                                   # every number shown matches its result file
 python results/fair_control/no_training_rule.py   # the control with no training, from the saved LLM answers
 python paper/make_figures.py                      # the paper's figures
-python figures/build.py                           # the README figures (needs the free Inter font)
+python figures/figure1.py                         # the README figure (Latin Modern, which comes with TeX)
 ```
 
 ## From the SEC filings
@@ -41,7 +41,7 @@ shadow/     pre-registered shadow NAV test
 audit/      check of the deep-markdown events against the raw holdings (results in results/audit/)
 results/    holdout tables, robustness checks, LLM results and erratum, fair control, exploratory analyses, pilot
 paper/      script for the paper's figures
-figures/    README figures and the code that draws them
+figures/    the README figure and the code that draws it
 tests/      every number shown is held by a result file
 docs/       scoreboard, results, ledger, this page
 ```
