@@ -18,14 +18,16 @@ That is one of the 400 loans we tested. U.S. business development companies (BDC
 
 <sub>Loans still marked at 90% of cost or more: 28 fell the next quarter, 288 did not. The data model's lead over the 120B committee is not significant here.</sub>
 
-| Ranking accuracy (AUC, 0.5 is guessing) | All 400 loans | Still marked at 90% or more |
-|---|---|---|
-| **Data model**, trained on past outcomes | **0.91** | **0.78** |
-| LLM committees of three | 0.82 to 0.86 | 0.64 to 0.65 |
-| The lender's current mark | 0.85 | 0.56 |
+| Ranking accuracy (AUC) | All 400 | Marked 90%+ |
+|:--|:-:|:-:|
+| **Data model** | **0.91** | **0.78** |
+| LLM committees | 0.82–0.86 | 0.64–0.65 |
+| Current mark | 0.85 | 0.56 |
 | Simple rule, no training | 0.84 | 0.56 |
-| LLM analysts | 0.81 | 0.48 to 0.56 |
-| LLM analysts told the base rate | 0.64 to 0.70 | 0.45 to 0.59 |
+| LLM analysts | 0.81 | 0.48–0.56 |
+| Same, told the base rate | 0.64–0.70 | 0.45–0.59 |
+
+<sub>0.5 is guessing, 1 is perfect. The data model is gradient boosting trained on past outcomes.</sub>
 
 - **LLM analysts did no better than the lender's own mark.** The two models are gpt-oss-120b and gpt-oss-20b.
 - **One true fact made them worse.** Telling them how rare a deep markdown is cut their ranking accuracy.
@@ -33,7 +35,7 @@ That is one of the 400 loans we tested. U.S. business development companies (BDC
 
 The LLMs saw no past cases, while the data model learned from thousands. This says what an LLM does out of the box, not what it could learn.
 
-## What did not work
+## Every test, including the failures
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/scoreboard-dark.svg">
@@ -50,7 +52,8 @@ Loan forecasts did not add up to dollar forecasts, and lenders' marking styles a
 </picture>
 
 ```bash
-git clone https://github.com/saurav0369/bdc-prediction-ledger && cd bdc-prediction-ledger
+git clone https://github.com/saurav0369/bdc-prediction-ledger
+cd bdc-prediction-ledger
 python verify.py
 ```
 
@@ -58,12 +61,10 @@ No packages needed. It checks each sealed file against its published hash and it
 
 ## Read more
 
-| | |
-|---|---|
-| [Results](docs/RESULTS.md) | every number, its interval and its source file, with the limitations |
-| [Scoreboard](docs/SCOREBOARD.md) | all tests with a bar set in advance |
-| [Ledger](docs/LEDGER.md) | what is sealed, under which rules |
-| [Reproduce](docs/REPRODUCE.md) | what runs in a minute, and the full pipeline from SEC filings |
+- [Results](docs/RESULTS.md): every number with its interval, its source file and the limitations
+- [Scoreboard](docs/SCOREBOARD.md): all tests with a bar set in advance
+- [Ledger](docs/LEDGER.md): what is sealed, and under which rules
+- [Reproduce](docs/REPRODUCE.md): what runs in a minute, and the full pipeline from SEC filings
 
 A paper on these results is in preparation. To cite the repository, use [CITATION.cff](CITATION.cff).
 
