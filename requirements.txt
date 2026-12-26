@@ -6,3 +6,5 @@ pyarrow>=14
 requests>=2.31
 matplotlib>=3.8
 cryptography>=42
+fonttools>=4.47      # README figures only
+uharfbuzz>=0.39      # README figures only
