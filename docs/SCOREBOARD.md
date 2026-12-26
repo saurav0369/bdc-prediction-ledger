@@ -2,7 +2,12 @@
 
 Each row is a test whose pass bar was written down before the run: in the notebook (early holdout runs) or as a pre-registration committed to this repository. Failures and corrections stay on the board. Intervals are 95%, from bootstraps that resample borrower names unless noted. One company can appear under several names; resampling companies instead changes no conclusion for debt in either 2026 quarter or for the LLM tests on all cases ([re-analysis](../ledger/round3/reanalysis.md)).
 
-**So far:** 38 verdicts, failures included. Two were corrected by an erratum, and three come from a re-analysis that was not blind. Six more tests are sealed.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/scoreboard-dark.svg">
+  <img src="../figures/scoreboard-light.svg" width="100%" alt="38 tests with a bar set in advance: 20 passed, 3 passed but not blind, 7 showed no difference, 8 failed">
+</picture>
+
+**So far:** 38 verdicts, failures included. Two were corrected by an erratum, and three come from a re-analysis that was not blind. Six more tests are sealed, and one added check is registered. The same table as data: [`scoreboard.csv`](scoreboard.csv).
 
 ## Data model on the 2026 holdout
 
@@ -88,5 +93,6 @@ This extension was decided after the 120-case committee result above and pre-reg
 | 2026-12-11 | Round 1c-full: same, 24,326 holdings at 146 BDCs (encrypted) | 2026Q4 filings |
 | 2026-12-25 | Round 2: 2026Q4 deep markdowns, headline model, 15,689 borrower names, tests T1–T3 (encrypted) | 2026Q4 filings |
 | 2026-12-25 | Round 3, the main test: same under the corrected label, 15,213 borrower names (encrypted) | 2026Q4 filings |
+| registered 2026-12-26 | Round 3 again without equity stakes ([rule](../ledger/prereg_round3_instruments.md)) | 2026Q4 filings |
 
 Run `python verify.py` to check every hash and timestamp behind this table.
