@@ -2,6 +2,11 @@
 
 Each round commits to its forecasts before the outcomes exist: a SHA-256 hash (or, from round 1c on, an encrypted file) is published, the scoring rules are fixed, and the commitment is stamped with OpenTimestamps so it is anchored in Bitcoin. Run `python verify.py` from the repository root to check all of it.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/timeline-dark.svg">
+  <img src="../figures/timeline-light.svg" width="100%" alt="Round 1 sealed 27 November, round 1c 11 December, rounds 2 and 3 on 25 December 2026, all before the quarter ended; scored in public by 30 April 2027">
+</picture>
+
 ## Rounds
 
 | Round | Sealed (UTC) | As of | Predicts | Rows | Commitment | Status |
@@ -13,6 +18,8 @@ Each round commits to its forecasts before the outcomes exist: a SHA-256 hash (o
 | 3 (main test) | 2026-12-25 08:14 | 2026Q3 | same, under a corrected label | 15,213 borrower names (171 BDCs) | encrypted file, plaintext hash and manifest in [`ledger/round3/`](../ledger/round3/); rules [`ledger/prereg_round3.md`](../ledger/prereg_round3.md) | Sealed (encrypted with the round 2 key); key published at scoring |
 
 Round 3 exists because an audit found that about a quarter of the original deep-markdown events were produced by averaging, not by loans being marked down ([`audit/`](../audit/NOTES.md)). Rounds 1 and 2 keep their own rules and will be scored as sealed. Code and data are public, so others could rebuild the encrypted forecasts; the hash and the timestamp are the commitment.
+
+An added check, registered on 2026-12-26, scores round 3 a second time without the few equity stakes that the debt filter let through: [`ledger/prereg_round3_instruments.md`](../ledger/prereg_round3_instruments.md). Round 3 on all sealed names stays the main test.
 
 Forward lender tests R1, F1 and F2 are pre-registered in [`ledger/prereg_round1_addendum.md`](../ledger/prereg_round1_addendum.md) (SHA-256 `2f91f264…ff65`). Since 2026-12-08 every version of every pre-registration file gets an OpenTimestamps (Bitcoin) proof automatically: [`ledger/timestamps/prereg/`](../ledger/timestamps/prereg/).
 
