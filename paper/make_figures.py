@@ -1,14 +1,14 @@
 """Draw the three figures of the paper. Run from the repo root, after results/fair_control/no_training_rule.py:
     python paper/make_figures.py [output folder]
 """
-import itertools, json, sys
+import itertools, json, os, sys
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np, pandas as pd
 from matplotlib.patches import Patch
 from scipy.stats import rankdata
 
-OUT = (sys.argv[1] if len(sys.argv) > 1 else 'paper').rstrip('/') + '/'
+OUT = (sys.argv[1] if len(sys.argv) > 1 else 'paper').rstrip('/') + '/'; os.makedirs(OUT, exist_ok=True)
 INK, SOFT, BLUE, PALE, EDGE, RUST = '#1A1D21', '#5A616A', '#1B4F8A', '#E4E6E9', '#7A818A', '#B5541C'
 plt.rcParams.update({'font.family': ['Inter', 'DejaVu Sans'], 'font.size': 7.5, 'axes.labelsize': 8.5, 'xtick.labelsize': 7, 'ytick.labelsize': 7, 'axes.linewidth': 0.7, 'xtick.major.size': 3,
                      'ytick.major.size': 3, 'axes.spines.top': False, 'axes.spines.right': False, 'legend.frameon': False, 'savefig.dpi': 600, 'savefig.bbox': 'tight', 'savefig.pad_inches': 0.02})
