@@ -24,12 +24,26 @@ def test_readme_numbers_come_from_result_files():
         assert any(abs(k - float(x)) <= 0.5 * 10 ** -places + 1e-9 for k in known), x
 
 
-def test_figures_match_the_data():
-    import one_loan, pairs, scoreboard, timeline
-    marks, answer = one_loan.record(); s = pairs.shares(); seal = timeline.sealed(); t = scoreboard.tests()
+def test_figure_matches_the_data():
+    import figure1
     for theme in ('light', 'dark'):
-        desc = lambda name: re.search(r'<desc id="d">(.*?)</desc>', read(f'figures/{name}-{theme}.svg'), re.S).group(1)
-        assert f'{marks[-1][1]:.0f}% in 2026 Q2' in desc('one-loan') and answer['reason'] in desc('one-loan')
-        for key, label in pairs.ROWS: assert f'{label}: {s[key][0]} right, {s[key][1]} same answer for both, {s[key][2]} wrong' in desc('pairs') and sum(s[key]) == 100
-        for claim in t: assert claim in desc('scoreboard')
-        assert f'{seal["r3"][1]:,} names' in desc('timeline')
+        assert re.search(r'<desc id="d">(.*?)</desc>', read(f'figures/figure1-{theme}.svg'), re.S).group(1) == figure1.describe()
+    n = figure1.numbers(); caption = read('README.md')
+    for words in (f"the {n['loans']} loans tested", f"the {n['healthy']} loans still marked", f"Of the {n['fell']} loans in blue", f"{n['not_drawn']} loans without two consecutive quarters", f"{n['above']} run off the top"):
+        assert words in caption, words
+
+
+def test_readme_counts_match_the_scoreboard():
+    rows = list(csv.DictReader(open(os.path.join(ROOT, 'docs', 'scoreboard.csv')))); table = read('README.md')
+    column = lambda verdict: 0 if verdict in ('pass', 'shown', 'pass, not blind') else 1 if verdict == 'no difference' else 2
+    for claim in dict.fromkeys(r['claim'] for r in rows):
+        want = [0, 0, 0]
+        for r in rows: want[column(r['verdict'])] += r['claim'] == claim
+        got = [int(x.strip() or 0) for x in re.search(r'^\| ' + re.escape(claim) + r' \|(.*?)\|(.*?)\|(.*?)\|$', table, re.M).groups()]
+        assert got == want, claim
+
+
+def test_readme_seal_counts_match_the_manifests():
+    import json
+    for path in ('ledger_round1_manifest.json', 'round1c_full/manifest.json', 'round2/manifest.json', 'round3/manifest.json'):
+        assert f"{json.loads(read('ledger/' + path))['rows']:,}" in read('README.md'), path
