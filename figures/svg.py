@@ -61,7 +61,8 @@ class Canvas:
 
     def save(self, name):
         css = f'<style>{self.css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>' if self.css else ''
-        out = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}" role="img" aria-labelledby="t d">'
+        # Content starts at x = 20; the view starts just before it, so figures line up with the page's text.
+        out = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 0 {self.w - 36} {self.h}" width="{self.w - 36}" height="{self.h}" role="img" aria-labelledby="t d">'
                f'<title id="t">{escape(self.title)}</title><desc id="d">{escape(self.desc)}</desc>{css}<defs>{"".join(self.defs)}</defs>' + '\n'.join([''] + self.body) + '\n</svg>\n')
         open(os.path.join(HERE, name), 'w').write(out)
 

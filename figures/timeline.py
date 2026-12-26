@@ -13,7 +13,7 @@ def draw(theme):
     s = sealed(); day = lambda k: f'{s[k][0].day} {s[k][0]:%b}'; assert s['r2'][0].date() == s['r3'][0].date()
     stops = [(day('r1'), 'Round 1 sealed', f'{s["r1"][1]:,} names'), (day('r1c'), 'Round 1c sealed', f'{s["r1c"][1]:,} holdings'), (day('r3'), 'Rounds 2 and 3', f'{s["r3"][1]:,} names'),
              ('31 Dec', 'Quarter ends', ''), ('30 Apr 2027', 'Scored in public', 'at the latest')]
-    x = [27, 200, 392, 578, 727]; y = 104
+    x = [27, 196, 384, 566, 712]; y = 104
     css = '@keyframes go{0%{transform:translateX(0);opacity:0}8%,88%{opacity:1}100%{transform:translateX(' + str(x[4] - x[2]) + 'px);opacity:0}}'
     css += '.go{animation:go 6s infinite cubic-bezier(.4,0,.6,1)}@keyframes in{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.in{stroke-dasharray:1;animation:in 1.6s .3s both cubic-bezier(.4,0,.2,1)}'
     c = Canvas(880, 196, theme, 'The sealed forecasts and when they are scored', '. '.join(' '.join(t).strip() for t in stops), css)
