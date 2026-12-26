@@ -1,43 +1,73 @@
 # BDC Prediction Ledger
 
-**Can LLM analysts forecast private-credit losses? We tested it on outcomes the models could not have seen, and sealed our own forecasts before the answers existed.**
+**Can LLM analysts see trouble coming in private loans? A pre-registered test on outcomes the models could not have seen, and forecasts for the next quarter sealed in public.**
 
-U.S. business development companies (BDCs) publish a fair value for every private loan they hold, every quarter. This repository turns those SEC filings into a loan-level panel (204 BDCs, about 1.07 million holdings), forecasts which loans will be deeply marked down next quarter, and tests LLM analysts against a plain data model on 2026 outcomes.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/one-loan-dark.svg">
+  <img src="figures/one-loan-light.svg" width="100%" alt="One senior secured loan stays at 100% of cost for six quarters. An LLM analyst puts the risk of a deep cut at 5%. The next quarter it is carried at 26%.">
+</picture>
 
-![AUC of gradient boosting, the current mark and LLM analysts on 400 held-out 2026 cases, and on loans still marked at 90% or more](assets/llm_vs_model_auc.png)
+One loan proves little, so we tested 400. U.S. business development companies (BDCs) publish a fair value for every private loan they hold, every quarter. This repository turns those SEC filings into a loan-level panel, forecasts which loans will be deeply marked down next quarter, and compares LLM analysts with a model trained on past outcomes.
 
-## Findings
+## What we found
 
-- **A data model beats LLM analysts.** Gradient boosting ranks next-quarter deep markdowns at AUC 0.91 on the first held-out quarters, and at 0.90 in a pre-registered repeat on the next one. Single LLM analysts (gpt-oss-120b and gpt-oss-20b) reach 0.64–0.81, no better than simply ranking loans by their current mark. Three-persona committees do better (0.82–0.86) but still rank significantly below boosting.
-- **The LLMs are weakest where it matters.** On loans still marked at 90% or more, single analysts are near chance and committees reach about 0.65; boosting scores 0.78.
-- **Why, in short:** told the base rate, the LLMs mostly repeat it; three-persona committees help only by averaging, not by debate; and the LLMs ignore the coupon and lender disagreement. These analyses are exploratory.
-- **It survives an audit of our own label.** About a quarter of the original "deep markdowns" turned out to be averaging artifacts. Under a corrected label boosting scores 0.93 on both 2026 quarters and still beats the current mark. That re-analysis was not blind, so new forecasts under the corrected label are sealed.
-- **Not everything worked.** Turning loan forecasts into fund-level markdown forecasts failed, and lender marking styles are not established. Both are reported.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/pairs-dark.svg">
+  <img src="figures/pairs-light.svg" width="100%" alt="Out of 100 pairs of healthy-looking loans, the data model picks the one about to fall 78 times. The LLM committees do so 62 and 60 times, a simple rule 56, the current mark 55, and single LLM analysts 23 and 19 times, mostly because they give both loans the same answer.">
+</picture>
 
-Every test had its pass bar written down before it ran. All 38 verdicts so far, failures and one erratum included, are on the [scoreboard](docs/SCOREBOARD.md).
+<sub>Loans still marked at 90% of cost or more: 28 fell the next quarter, 288 did not. The data model's lead over the 120B committee is not significant here.</sub>
 
-## Check the sealed forecasts yourself
+| Ranking accuracy (AUC, 0.5 is guessing) | All 400 loans | Still marked at 90% or more |
+|---|---|---|
+| **Data model**, trained on past outcomes | **0.91** | **0.78** |
+| LLM committees of three | 0.82 to 0.86 | 0.64 to 0.65 |
+| The lender's current mark | 0.85 | 0.56 |
+| Simple rule, no training | 0.84 | 0.56 |
+| LLM analysts | 0.81 | 0.48 to 0.56 |
+| LLM analysts told the base rate | 0.64 to 0.70 | 0.45 to 0.59 |
 
-Forecasts for 2026Q4 were sealed in November and December 2026, before those outcomes existed: hashed or encrypted, with scoring rules fixed and every commitment stamped into Bitcoin with OpenTimestamps.
+- **LLM analysts did no better than the lender's own mark.** The two models are gpt-oss-120b and gpt-oss-20b.
+- **One true fact made them worse.** Telling them how rare a deep markdown is cut their ranking accuracy.
+- **The data model's lead over the current mark held** in a second, pre-registered quarter: +0.051 [+0.012, +0.092].
+
+The LLMs saw no past cases, while the data model learned from thousands. This says what an LLM does out of the box, not what it could learn.
+
+## What did not work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/scoreboard-dark.svg">
+  <img src="figures/scoreboard-light.svg" width="100%" alt="38 tests with a bar set in advance: 20 passed, 3 passed but were not blind, 7 showed no difference and 8 failed.">
+</picture>
+
+Loan forecasts did not add up to dollar forecasts, and lenders' marking styles are not established. An audit of our own label found that 25 of the first 96 markdowns were averaging errors. We corrected the label and sealed new forecasts under it. Every test and correction is on the [scoreboard](docs/SCOREBOARD.md).
+
+## Check it yourself
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/timeline-dark.svg">
+  <img src="figures/timeline-light.svg" width="100%" alt="Round 1 sealed 27 November, round 1c 11 December, rounds 2 and 3 on 25 December 2026, before the quarter ended on 31 December. Scored in public by 30 April 2027.">
+</picture>
 
 ```bash
 git clone https://github.com/saurav0369/bdc-prediction-ledger && cd bdc-prediction-ledger
 python verify.py
 ```
 
-The forecasts will be revealed and scored once the 2026Q4 filings are out. Details: [docs/LEDGER.md](docs/LEDGER.md).
+No packages needed. It checks each sealed file against its published hash and its Bitcoin timestamp. The forecasts will be opened and scored whatever they show.
 
-## Paper and docs
+## Read more
 
-- **Paper:** *LLM Analysts Versus a Data Model on Real Private-Credit Outcomes* (preprint, December 2026; link to follow).
-- [Scoreboard](docs/SCOREBOARD.md) · [Results in detail](docs/RESULTS.md) · [Ledger](docs/LEDGER.md) · [Reproduce](docs/REPRODUCE.md)
+| | |
+|---|---|
+| [Results](docs/RESULTS.md) | every number, its interval and its source file, with the limitations |
+| [Scoreboard](docs/SCOREBOARD.md) | all tests with a bar set in advance |
+| [Ledger](docs/LEDGER.md) | what is sealed, under which rules |
+| [Reproduce](docs/REPRODUCE.md) | what runs in a minute, and the full pipeline from SEC filings |
 
-## Citation
+A paper on these results is in preparation. To cite the repository, use [CITATION.cff](CITATION.cff).
 
-See [CITATION.cff](CITATION.cff), or use GitHub's "Cite this repository" button.
+---
 
-## About
-
-Saurav Sharma · sauravsharma0369@gmail.com · ORCID [0009-0009-7002-9865](https://orcid.org/0009-0009-7002-9865)
-
-Built with Claude (Anthropic) as a coding and analysis assistant, on free compute. Data comes from public SEC filings; lender statistics are relative figures from those filings, not claims about any lender's practices. Nothing here is investment advice. MIT licence.
+<sub>Saurav Sharma · sauravsharma0369@gmail.com · ORCID [0009-0009-7002-9865](https://orcid.org/0009-0009-7002-9865) · MIT licence<br>
+Built with Claude (Anthropic) as a coding and analysis assistant. Data comes from public SEC filings; lender statistics are relative figures, not claims about any lender's practices. Not investment advice.</sub>
