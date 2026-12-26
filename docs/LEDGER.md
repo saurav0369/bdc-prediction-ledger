@@ -2,11 +2,6 @@
 
 Each round commits to its forecasts before the outcomes exist: a SHA-256 hash (or, from round 1c on, an encrypted file) is published, the scoring rules are fixed, and the commitment is stamped with OpenTimestamps so it is anchored in Bitcoin. Run `python verify.py` from the repository root to check all of it.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/timeline-dark.svg">
-  <img src="../figures/timeline-light.svg" width="100%" alt="Round 1 sealed 27 November, round 1c 11 December, rounds 2 and 3 on 25 December 2026, all before the quarter ended; scored in public by 30 April 2027">
-</picture>
-
 ## Rounds
 
 | Round | Sealed (UTC) | As of | Predicts | Rows | Commitment | Status |
