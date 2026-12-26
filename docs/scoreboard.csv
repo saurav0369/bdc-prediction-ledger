@@ -1,0 +1,39 @@
+claim,test,scored,bar,result,verdict
+The data model works on new quarters,"First holdout, all holdings",2026-11-28,AUC >= 0.75 and Brier <= base rate,"0.918 [0.899, 0.938]",pass
+The data model works on new quarters,"First holdout, debt only (primary)",2026-11-28,AUC >= 0.75 and Brier <= base rate,"0.905 [0.872, 0.938]",pass
+The data model works on new quarters,"First holdout, debt with coupon or spread",2026-11-28,AUC >= 0.75 and Brier <= base rate,"0.932 [0.892, 0.962]",pass
+The data model works on new quarters,"First holdout, equity only",2026-11-28,AUC >= 0.75 and Brier <= base rate,"0.865 [0.821, 0.903]",pass
+The data model works on new quarters,"First holdout, beats the current mark",2026-11-29,"gain >= 0.02, interval above 0","+0.062 [+0.025, +0.106]",pass
+The data model works on new quarters,"First holdout, beats the lowest lender's mark",2026-11-29,interval above 0,"+0.060 [+0.023, +0.102]",pass
+The data model works on new quarters,"Second quarter, debt only",2026-12-25,AUC >= 0.75 and Brier <= base rate,"0.902 [0.866, 0.935]",pass
+The data model works on new quarters,"Second quarter, beats the current mark",2026-12-25,"gain >= 0.02, interval above 0","+0.051 [+0.012, +0.092]",pass
+The data model works on new quarters,"Second quarter, loans still marked at 90% or more",2026-12-25,interval above 0.50,"0.783 [0.687, 0.870]",pass
+The data model works on new quarters,"Corrected label (not blind), debt only",2026-12-25,AUC >= 0.75 and Brier <= base rate,"0.930 [0.907, 0.950]","pass, not blind"
+The data model works on new quarters,"Corrected label (not blind), beats the current mark",2026-12-25,"gain >= 0.02, interval above 0","+0.049 [+0.022, +0.079]","pass, not blind"
+The data model works on new quarters,"Corrected label (not blind), loans still marked at 90% or more",2026-12-25,interval above 0.50,"0.843 [0.786, 0.893]","pass, not blind"
+The data model ranks better than LLMs,"Single analyst told the base rate, 120B",2026-12-05,interval above 0,"+0.213 [+0.144, +0.284]",shown
+The data model ranks better than LLMs,"Single analyst told the base rate, 20B",2026-12-05,interval above 0,"+0.275 [+0.203, +0.350]",shown
+The data model ranks better than LLMs,"Single analyst, 120B",2026-12-05,interval above 0,"+0.099 [+0.065, +0.137]",shown
+The data model ranks better than LLMs,"Single analyst, 20B",2026-12-05,interval above 0,"+0.106 [+0.063, +0.149]",shown
+The data model ranks better than LLMs,"Committee, 120 cases, 120B",2026-12-05,interval above 0,"+0.055 [-0.004, +0.120]",no difference
+The data model ranks better than LLMs,"Committee, 120 cases, 20B",2026-12-05,interval above 0,"+0.077 [+0.022, +0.133]",shown
+The data model ranks better than LLMs,"Committee, all scored cases, 120B",2026-12-25,interval above 0,"+0.053 [+0.010, +0.101]",shown
+The data model ranks better than LLMs,"Committee, all scored cases, 20B",2026-12-25,interval above 0,"+0.091 [+0.045, +0.140]",shown
+LLM odds are worse than the base rate,"Single analyst told the base rate, 120B",2026-12-05,interval above 0,"+0.0004 [-0.0010, +0.0030]",no difference
+LLM odds are worse than the base rate,"Single analyst told the base rate, 20B",2026-12-05,interval above 0,"+0.0004 [-0.0006, +0.0017]",no difference
+LLM odds are worse than the base rate,"Single analyst, 120B",2026-12-05,interval above 0,"+0.0056 [+0.0015, +0.0105]",shown
+LLM odds are worse than the base rate,"Single analyst, 20B",2026-12-05,interval above 0,"+0.0089 [+0.0034, +0.0155]",shown
+LLM odds are worse than the base rate,"Committee, 120 cases, 120B (corrected by erratum)",2026-12-05,interval above 0,"+0.0002 [-0.0021, +0.0027]",no difference
+LLM odds are worse than the base rate,"Committee, 120 cases, 20B (corrected by erratum)",2026-12-05,interval above 0,"+0.0008 [-0.0012, +0.0034]",no difference
+LLM odds are worse than the base rate,"Committee, all scored cases, 120B",2026-12-25,interval above 0,"+0.0004 [-0.0012, +0.0025]",no difference
+LLM odds are worse than the base rate,"Committee, all scored cases, 20B",2026-12-25,interval above 0,"+0.0006 [-0.0007, +0.0020]",no difference
+The LLM adds to the data model,Adding the 120B analyst to the data model,2026-12-05,"gain >= 0.01, interval above 0","+0.006 [-0.001, +0.013]",fail
+Loan forecasts predict dollars,Riskiest 5% hold more markdown dollars than when ranked by current mark,2026-11-30,interval above 0,"+0.013 [-0.006, +0.026]",fail
+Loan forecasts predict dollars,Fund-level predicted against realised markdown,2026-11-30,"Spearman >= 0.30, interval above 0","0.135 [-0.070, +0.335]",fail
+Lenders have a marking style,"Lender position persists, first lien",before 2026-11-29,"Spearman >= 0.30, interval above 0","0.41 [0.07, 0.65]",pass
+Lenders have a marking style,"Same, excluding same-manager peers",2026-11-29,"Spearman >= 0.30, interval above 0","0.35 [-0.00, 0.64]",fail
+Lenders have a marking style,"Same, corrected manager map",2026-11-29,"Spearman >= 0.30, interval above 0","0.35 [-0.00, 0.64]",fail
+Lenders have a marking style,"Manager position persists, first lien (narrow)",2026-11-29,"Spearman >= 0.30, interval above 0","0.52 [0.01, 0.86]",pass
+Lenders have a marking style,"Manager position persists, all debt",2026-11-29,"Spearman >= 0.30, interval above 0","0.39 [-0.03, 0.73]",fail
+Lenders have a marking style,Manager slowness to mark down persists (underpowered),2026-11-29,"Spearman >= 0.30, interval above 0","0.23 [-0.37, 0.78]",fail
+Lenders have a marking style,Manager position on borrowers not co-held earlier,2026-11-29,"Spearman >= 0.30, interval above 0","-0.17 [-0.68, 0.49]",fail
