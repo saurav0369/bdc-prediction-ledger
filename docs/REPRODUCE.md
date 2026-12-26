@@ -1,5 +1,17 @@
 # Reproducing the results
 
+## In a minute, with no data download
+
+```bash
+pip install -r requirements.txt pytest
+python verify.py                                  # seals, hashes and Bitcoin timestamps
+pytest -q tests                                   # every number shown matches its result file
+python results/fair_control/no_training_rule.py   # the control with no training, from the saved LLM answers
+python paper/make_figures.py                      # the paper's figures
+python figures/build.py                           # the README figures (needs the free Inter font)
+```
+
+## From the SEC filings
 
 Each notebook in [`notebooks/`](../notebooks/) is self-contained: it embeds the code from `src/` and checks the files against md5 hashes before running. To run one, open it on Kaggle with **Internet on** and choose **Save & Run All**. The SEC requires a contact line for downloads, so set `USER_AGENT` to your own name and email in the first cell.
 
@@ -27,6 +39,10 @@ ledger/     scoring rules and manifests for sealed rounds (predictions withheld 
 llm2/       pre-registered LLM test: cases, labels, prompts, runner, scoring, per-case outputs
 shadow/     pre-registered shadow NAV test
 audit/      check of the deep-markdown events against the raw holdings (results in results/audit/)
-results/    holdout tables, robustness checks, LLM results and erratum, exploratory analyses, pilot
+results/    holdout tables, robustness checks, LLM results and erratum, fair control, exploratory analyses, pilot
+paper/      script for the paper's figures
+figures/    README figures and the code that draws them
+tests/      every number shown is held by a result file
+docs/       scoreboard, results, ledger, this page
 ```
 
