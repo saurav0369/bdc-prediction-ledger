@@ -37,10 +37,9 @@ def test_readme_counts_match_the_scoreboard():
     rows = list(csv.DictReader(open(os.path.join(ROOT, 'docs', 'scoreboard.csv')))); table = read('README.md')
     column = lambda verdict: 0 if verdict in ('pass', 'shown', 'pass, not blind') else 1 if verdict == 'no difference' else 2
     for claim in dict.fromkeys(r['claim'] for r in rows):
-        want = [0, 0, 0]
-        for r in rows: want[column(r['verdict'])] += r['claim'] == claim
-        got = [int(x.strip() or 0) for x in re.search(r'^\| ' + re.escape(claim) + r' \|(.*?)\|(.*?)\|(.*?)\|$', table, re.M).groups()]
-        assert got == want, claim
+        n = [sum(r['claim'] == claim and column(r['verdict']) == k for r in rows) for k in range(3)]
+        want = ', '.join(f'{v} {word}' for v, word in zip(n, ('passed', 'no difference', 'failed')) if v)
+        assert f'| {claim} | {want} |' in table, claim
 
 
 def test_readme_seal_counts_match_the_manifests():

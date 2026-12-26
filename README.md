@@ -33,14 +33,14 @@ U.S. business development companies (BDCs) publish a fair value for every privat
 
 Each test had its bar written down before it ran.
 
-| Claim | Passed | No difference | Failed |
-|:--|:-:|:-:|:-:|
-| The data model works on new quarters | 12 | | |
-| The data model ranks better than LLMs | 7 | 1 | |
-| LLM odds are worse than the base rate | 2 | 6 | |
-| The LLM adds to the data model | | | 1 |
-| Loan forecasts predict dollars | | | 2 |
-| Lenders have a marking style | 2 | | 5 |
+| Claim | Verdicts |
+|:--|:--|
+| The data model works on new quarters | 12 passed |
+| The data model ranks better than LLMs | 7 passed, 1 no difference |
+| LLM odds are worse than the base rate | 2 passed, 6 no difference |
+| The LLM adds to the data model | 1 failed |
+| Loan forecasts predict dollars | 2 failed |
+| Lenders have a marking style | 2 passed, 5 failed |
 
 Three of the first twelve are a re-analysis that was not blind. An audit found that 25 of the first 96 markdowns came from averaging errors in our own label, so we corrected it and sealed new forecasts. All 38 verdicts, with dates and intervals, are on the [scoreboard](docs/SCOREBOARD.md).
 
@@ -48,10 +48,10 @@ Three of the first twelve are a re-analysis that was not blind. An audit found t
 
 | Sealed | Round | Covers |
 |:--|:--|:--|
-| 27 November 2026 | 1 | 1,082 borrower names |
-| 7 and 11 December 2026 | 1c | mark changes on 24,326 holdings |
-| 25 December 2026 | 2 | 15,689 borrower names |
-| 25 December 2026 | 3, the main test | 15,213 borrower names, corrected label |
+| 27 Nov 2026 | 1 | 1,082 borrower names |
+| 7 and 11 Dec 2026 | 1c | mark changes on 24,326 holdings |
+| 25 Dec 2026 | 2 | 15,689 borrower names |
+| 25 Dec 2026 | 3 (main test) | 15,213 borrower names, corrected label |
 
 All of them predict the quarter that ends on 31 December 2026. They will be opened and scored by 30 April 2027, whatever they show. To check the seals:
 
