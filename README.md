@@ -7,7 +7,7 @@
   <img src="figures/one-loan-light.svg" width="100%" alt="One senior secured loan stays at 100% of cost for six quarters. An LLM analyst puts the risk of a deep cut at 5%. The next quarter it is carried at 26%.">
 </picture>
 
-One loan proves little, so we tested 400. U.S. business development companies (BDCs) publish a fair value for every private loan they hold, every quarter. This repository turns those SEC filings into a loan-level panel, forecasts which loans will be deeply marked down next quarter, and compares LLM analysts with a model trained on past outcomes.
+That is one of the 400 loans we tested. U.S. business development companies (BDCs) publish a fair value for every private loan they hold, every quarter. This repository turns those SEC filings into a loan-level panel, forecasts which loans will be deeply marked down next quarter, and compares LLM analysts with a model trained on past outcomes.
 
 ## What we found
 
