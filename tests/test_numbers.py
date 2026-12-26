@@ -17,7 +17,7 @@ def test_scoreboard_page_and_table_agree():
 
 
 def test_readme_numbers_come_from_result_files():
-    files = [f for p in ('results/**/*.md', 'results/**/*.txt', 'ledger/**/*.md', 'docs/*.md') for f in glob.glob(os.path.join(ROOT, p), recursive=True)]
+    files = [f for p in ('results/**/*.md', 'results/**/*.txt', 'ledger/**/*.md') for f in glob.glob(os.path.join(ROOT, p), recursive=True)]
     source = plain('\n'.join(open(f, encoding='utf-8').read() for f in files)); known = [float(x) for x in re.findall(r'(?<![\w.])\d+\.\d+', source)]
     for x in re.findall(r'(?<![\w.])0\.\d+', plain(read('README.md'))):
         places = len(x.split('.')[1])
