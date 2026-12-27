@@ -4,11 +4,12 @@
 
 ```bash
 pip install -r requirements.txt pytest
-python verify.py                                  # seals, hashes and Bitcoin timestamps
-pytest -q tests                                   # every number shown matches its result file
-python results/fair_control/no_training_rule.py   # the control with no training, from the saved LLM answers
-python paper/make_figures.py                      # the paper's figures
-python figures/figure1.py                         # the README figure (Latin Modern, which comes with TeX)
+make verify       # seals, hashes and Bitcoin timestamps
+make check        # the same, and every number shown against its result file
+make control      # the control with no training, from the saved LLM answers
+make figures      # the charts; ARCHIVO=folder with archivo-400.ttf and archivo-500.ttf, free on Google Fonts
+make pictures     # the 3D pictures; needs `pip install bpy pillow` and about 40 minutes
+python figures/paper_figures.py      # the paper's figures
 ```
 
 ## From the SEC filings
@@ -40,8 +41,7 @@ llm2/       pre-registered LLM test: cases, labels, prompts, runner, scoring, pe
 shadow/     pre-registered shadow NAV test
 audit/      check of the deep-markdown events against the raw holdings (results in results/audit/)
 results/    holdout tables, robustness checks, LLM results and erratum, fair control, exploratory analyses, pilot
-paper/      script for the paper's figures
-figures/    the README figure and the code that draws it
+figures/    the pictures and the code that draws them
 tests/      every number shown is held by a result file
 docs/       scoreboard, results, ledger, this page
 ```
