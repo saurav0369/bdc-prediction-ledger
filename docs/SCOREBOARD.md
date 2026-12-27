@@ -4,6 +4,15 @@ Each row is a test whose pass bar was written down before the run: in the notebo
 
 **So far:** 38 verdicts, failures included. Two were corrected by an erratum, and three come from a re-analysis that was not blind. Six more tests are sealed, and one added check is registered. The same table as data: [`scoreboard.csv`](scoreboard.csv).
 
+| Claim | Verdicts |
+|:--|:--|
+| The data model works on new quarters | 12 passed |
+| The data model ranks better than LLMs | 7 passed, 1 no difference |
+| LLM odds are worse than the base rate | 2 passed, 6 no difference |
+| The LLM adds to the data model | 1 failed |
+| Loan forecasts predict dollars | 2 failed |
+| Lenders have a marking style | 2 passed, 5 failed |
+
 ## Data model on the 2026 holdout
 
 | Date (UTC) | Test | Bar | Result | Verdict |
