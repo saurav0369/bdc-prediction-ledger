@@ -1,5 +1,9 @@
 # Results in detail
 
+<img src="../figures/figure1.svg" width="100%" alt="Panel a: marks of 400 private loans over six quarters. 28 loans stood at 90% of cost or more and fell below 70% in the next quarter. Panel b: ranking accuracy on the 316 loans at 90% or more. Data model 0.78, LLM committees 0.65 and 0.64, LLM analysts 0.56 and 0.48, simple rule and current mark 0.56.">
+
+**Figure 1.** (a) Average lender mark of the 400 loans tested, followed one quarter further for those that fell. (b) How well each forecaster ranked the 316 loans still marked at 90 or more. The data model's lead over the 120B committee is not significant here. Of the 28 loans in orange, 12 remain once averaging errors and equity stakes are removed. In (a), 55 loans without two consecutive quarters are not drawn, and 11 run off the top.
+
 Every test with a bar set in advance is also listed, with dates, in [SCOREBOARD.md](SCOREBOARD.md).
 
 ## The data model on new quarters
