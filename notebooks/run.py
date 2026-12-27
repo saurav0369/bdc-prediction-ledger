@@ -1,6 +1,6 @@
 """Run one of the repository's Kaggle notebooks as a plain script (used by GitHub Actions).
 
-Usage: python tools/run_notebook.py notebooks/09_disjoint_check_R1.ipynb out/
+Usage: python notebooks/run.py notebooks/09_disjoint_check_R1.ipynb out/
 Code cells are run in order in the output folder; the Kaggle working path is replaced by it.
 """
 import json, os, sys, runpy
