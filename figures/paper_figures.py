@@ -1,5 +1,5 @@
 """Draw the three figures of the paper. Run from the repo root, after results/fair_control/no_training_rule.py:
-    python paper/make_figures.py [output folder]
+    python figures/paper_figures.py [output folder]
 """
 import itertools, json, os, sys
 import matplotlib; matplotlib.use('Agg')
