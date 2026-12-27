@@ -1,79 +1,149 @@
-# BDC Prediction Ledger
+<div align="center">
 
-Pre-registered tests of LLM analysts on private-credit outcomes, and forecasts sealed before the quarter ended.
+# The Loans That Still Looked Fine
 
+**What LLM analysts missed in private credit, tested on 400 real loans**
+
+[Saurav Sharma](https://github.com/saurav0369)
+
+**BDC Prediction Ledger** &nbsp;·&nbsp; 15,213 forecasts sealed until April 2027
+
+[![Forecasts: sealed](https://img.shields.io/badge/forecasts-sealed-2f5bea?style=flat-square)](docs/LEDGER.md)
+[![Scoreboard: 38 tests](https://img.shields.io/badge/scoreboard-38%20tests-f0531c?style=flat-square)](docs/SCOREBOARD.md)
+[![checks](https://github.com/saurav0369/bdc-prediction-ledger/actions/workflows/checks.yml/badge.svg)](https://github.com/saurav0369/bdc-prediction-ledger/actions/workflows/checks.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square)](requirements.txt)
+[![License: MIT](https://img.shields.io/badge/license-MIT-59636e?style=flat-square)](LICENSE)
+
+</div>
+
+<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/figure1-dark.svg">
-  <img src="figures/figure1-light.svg" width="100%" alt="Panel a: marks of 400 private loans over six quarters. 28 loans stood at 90% of cost or more and fell below 70% in the next quarter. Panel b: ranking accuracy on the 316 loans at 90% or more. Data model 0.78, LLM committees 0.65 and 0.64, LLM analysts 0.56 and 0.48, simple rule and current mark 0.56.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="figures/banner_still.webp">
+  <img src="figures/banner.webp" width="100%" alt="Animation: a spiral of round pillars in blue and magenta light, all alike. Some of them sink and glow orange, more of them near the centre than at the rim.">
 </picture>
+</p>
 
-**Figure 1.** (a) Average lender mark of the 400 loans tested, followed one quarter further for those that fell. (b) How well each forecaster ranked the 316 loans still marked at 90 or more. The data model's lead over the 120B committee is not significant here. Of the 28 loans in blue, 12 remain once averaging errors and equity stakes are removed. In (a), 55 loans without two consecutive quarters are not drawn, and 11 run off the top.
+Every pillar is a real private loan that its lenders still valued at 90% of cost or more. Within one quarter, some of them fell below 70%. A model trained on past loans had put **15 of those 28 falls** in its riskiest fifth. A single LLM analyst found **6, which is what guessing finds**.
 
-## The question
+This repository holds the test, every answer the LLMs gave, every result including the failures, and forecasts for the next quarter that are already sealed.
 
-U.S. business development companies (BDCs) publish a fair value for every private loan they hold, every quarter. Can an LLM analyst read that record and see trouble coming? We tested two open models, gpt-oss-120b and gpt-oss-20b, on outcomes later than their training data. We compared them with a model trained on past outcomes, with the lender's own mark, and with a simple rule that has no training.
+---
 
-## Results
+## The idea in one animation
 
-| AUC | All 400 loans | Marked at 90 or more |
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/ranking-dark.svg">
+  <img src="figures/ranking-light.svg" width="760" alt="Animation: three lists of the same loans, riskiest first, checked from left to right. After the first fifth of the list the data model has found 15 of 28 falls, the LLM committee 11 and the single LLM 6. The single LLM follows the line for guessing to the end.">
+</picture>
+</p>
+
+Business development companies lend to private firms and must publish what each loan is worth, every quarter. We gave every forecaster the same 316 loans that still looked healthy and asked how likely each one was to fall. That gives a list, riskiest first. Then we walk down the list and count.
+
+A good forecaster finds the falls early. A forecaster that knows nothing finds them at an even pace, along the dotted line, and that is where the single LLM stays. Three LLM analysts arguing as a committee do better, and the trained model does best.
+
+## Main result
+
+<p align="center">
+<img src="figures/risk.webp" width="100%" alt="Three spirals of the same loans, riskiest at the centre. For the data model, 15 of the 28 falls are inside the ring at the centre. For the LLM committee it is 11, spread wider. For the single LLM it is 6, scattered out to the rim.">
+</p>
+
+The same lists, loan by loan. The closer to the centre, the riskier the forecaster rated the loan; the ring holds its riskiest fifth. The committee did not answer for every loan, so its disc has 292.
+
+| Ranking accuracy (AUC, 0.5 is guessing) | All 400 loans | 316 that looked healthy |
 |:--|:-:|:-:|
-| Data model (gradient boosting) | 0.91 | 0.78 |
-| LLM committees of three | 0.82–0.86 | 0.64–0.65 |
+| **Model trained on past loans** | **0.91** | **0.78** |
+| Committee of LLM analysts | 0.82–0.86 | 0.64–0.65 |
 | Lender's current mark | 0.85 | 0.56 |
 | Simple rule, no training | 0.84 | 0.56 |
-| LLM analysts | 0.81 | 0.48–0.56 |
-| LLM analysts, told the base rate | 0.64–0.70 | 0.45–0.59 |
+| Single LLM analyst | 0.81 | 0.48–0.56 |
 
-- Single LLM analysts ranked loans no better than the lender's current mark.
-- Telling them the true base rate made their ranking worse.
-- The data model's lead over the current mark held in a second, pre-registered quarter: +0.051 [+0.012, +0.092].
-- The LLMs saw no past cases, while the data model learned from thousands. The test shows what an LLM does without examples, not what it could learn from them.
+## Evidence
 
-## Every test, including the failures
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accuracy-dark.svg">
+  <img src="figures/accuracy-light.svg" width="760" alt="Ranking accuracy of nine forecasters on all 400 loans with 95% intervals. The data model reaches 0.91, the 120B committee 0.86, the lender's current mark 0.85. Single LLMs told the base rate fall to 0.70 and 0.64.">
+</picture>
+</p>
 
-Each test had its bar written down before it ran.
+Three things follow:
 
-| Claim | Verdicts |
-|:--|:--|
-| The data model works on new quarters | 12 passed |
-| The data model ranks better than LLMs | 7 passed, 1 no difference |
-| LLM odds are worse than the base rate | 2 passed, 6 no difference |
-| The LLM adds to the data model | 1 failed |
-| Loan forecasts predict dollars | 2 failed |
-| Lenders have a marking style | 2 passed, 5 failed |
+- **Reading the page is not enough.** A simple rule with no training, scored on the same text, ranks the loans as well as the LLM analysts do. What the data model adds is having seen how past loans ended.
+- **One true sentence made the LLMs worse.** Told how rare falls are, both models mostly repeated that number back, and accuracy dropped from 0.81 to 0.70 and 0.64.
+- **It held on a new quarter.** The same model, with rules fixed in advance, scored 0.90 on the next quarter's loans and beat the lender's mark again.
 
-Three of the first twelve are a re-analysis that was not blind. An audit found that 25 of the first 96 markdowns came from averaging errors in our own label, so we corrected it and sealed new forecasts. All 38 verdicts, with dates and intervals, are on the [scoreboard](docs/SCOREBOARD.md).
+[All results](docs/RESULTS.md) · [All 38 tests](docs/SCOREBOARD.md)
 
-## Sealed forecasts
+## Sealed until April
 
-| Sealed | Round | Covers |
-|:--|:--|:--|
-| 27 Nov 2026 | 1 | 1,082 borrower names |
-| 7 and 11 Dec 2026 | 1c | mark changes on 24,326 holdings |
-| 25 Dec 2026 | 2 | 15,689 borrower names |
-| 25 Dec 2026 | 3 (main test) | 15,213 borrower names, corrected label |
+<p align="center">
+<img src="figures/sealed.webp" width="100%" alt="A wide dark field of identical pillars, none of them lit.">
+</p>
 
-All of them predict the quarter that ends on 31 December 2026. They will be opened and scored by 30 April 2027, whatever they show. To check the seals:
+One pillar for each of the 15,213 forecasts for the quarter ending 31 December 2026. None is lit, because the outcomes are not out yet. The forecasts are encrypted and their fingerprint is stamped into Bitcoin. They will be opened and scored by 30 April 2027, whatever they show. [How the seals work](docs/LEDGER.md)
+
+## Check it yourself
 
 ```bash
 git clone https://github.com/saurav0369/bdc-prediction-ledger
 cd bdc-prediction-ledger
-python verify.py
+make verify              # or: python verify.py, no packages needed
 ```
 
-This needs no packages. It compares every sealed file with its published hash and its Bitcoin timestamp.
+```text
+Round 3 (sealed 2026-12-25, encrypted with the round 2 key)
+  PASS  ciphertext matches the manifest  -  cd99a600da00…
+  PASS  timestamp proof commits to the plaintext hash  -  057bb40736d0…, anchored in Bitcoin
 
-## Documentation
+All checks passed.
+```
 
-- [Results in detail](docs/RESULTS.md), with intervals, source files and limitations
-- [Scoreboard](docs/SCOREBOARD.md) of all tests
-- [Ledger](docs/LEDGER.md) of sealed rounds and their rules
-- [How to reproduce](docs/REPRODUCE.md)
+| Command | What it does | Time |
+|:--|:--|:--|
+| `make verify` | Checks every seal, hash and Bitcoin timestamp | seconds |
+| `make check` | Checks that every number on this page matches its result file | seconds |
+| `make control` | Reruns the rule with no training from the saved LLM answers | a minute |
+| `make figures` | Redraws the charts | seconds |
 
-A paper is in preparation. To cite the repository, see [CITATION.cff](CITATION.cff).
+Running everything again from the SEC filings is described in [Reproduce](docs/REPRODUCE.md).
 
-## Author
+## What is blind, what is exploratory, what failed
 
-Saurav Sharma, sauravsharma0369@gmail.com, ORCID [0009-0009-7002-9865](https://orcid.org/0009-0009-7002-9865)
+- **Rules fixed first, then scored:** the LLM test, the committees on all cases, and the second quarter. The committee run was extended after its first 120 cases, under rules written before the extension.
+- **Planned, but only descriptive:** the split into healthy-looking and other loans. On the healthy-looking ones, the model's lead over the larger committee is not statistically significant.
+- **Exploratory:** the simple rule, and the counts of falls in the riskiest fifth.
+- **Failed:** adding loan forecasts up into a fund's losses, most tests of lenders' marking styles, and using the LLM as an extra input to the model. Of 38 tests with a bar set in advance, 20 passed, 3 passed but were not blind, 7 showed no difference and 8 failed.
+- **A flaw we found in our own label:** of the 28 falls, 12 remain once averaging errors and equity stakes are removed. The main sealed forecast uses a corrected definition.
+- **Falls are far more common here than in the market:** the 400 cases include every one of the 96 falls among 11,193 borrowers, so that there was something to find.
+- **Out of scope:** frontier LLMs, and LLMs shown past cases. We tested gpt-oss-120b (pictured) and gpt-oss-20b, which saw none. The committees answered for 371 and 370 of the 400 loans.
 
-Built with Claude (Anthropic) as a coding and analysis assistant. Data comes from public SEC filings. Lender statistics are relative figures, not claims about any lender's practices. Not investment advice. MIT licence.
+## Repository layout
+
+```text
+ledger/      sealed forecasts, their rules and timestamps
+llm2/        the LLM test: rules, 400 cases, every answer
+results/     every result, next to the code that made it
+audit/       the check that found the averaging errors
+shadow/      the fund-level test, which failed
+src/         data pipeline and models
+notebooks/   the original runs
+figures/     the pictures on this page and the code that draws them
+docs/        results, scoreboard, sealed rounds, how to reproduce
+verify.py    checks every seal
+```
+
+## Citation
+
+```bibtex
+@software{sharma2026bdc,
+  author = {Sharma, Saurav},
+  title  = {BDC Prediction Ledger},
+  year   = {2026},
+  url    = {https://github.com/saurav0369/bdc-prediction-ledger}
+}
+```
+
+## License and contact
+
+Code is released under the [MIT License](LICENSE). The data comes from public SEC filings; nothing here is a claim about any lender's practices, or investment advice. Built with Claude (Anthropic) as a coding and analysis assistant. Questions or ideas: open an issue or write to sauravsharma0369@gmail.com.
